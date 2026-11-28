@@ -17,6 +17,10 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.datos import GEO
+from src.estilos import NOCHE, PAPEL, TINTA
+
+ESCALA_CALIDA = [[0, "#f7ebdd"], [0.35, "#e3a983"], [0.7, "#c0603d"], [1, "#7e2714"]]
+ESCALA_FRIA = [[0, "#e6edf5"], [0.5, "#7d9fc4"], [1, "#12233d"]]
 
 CAMPOS_CODIGO = ["DPTO_CCDGO", "dpto_ccdgo", "DPTO", "dpto", "COD_DEPTO", "cod_dane", "DPTO_CODE", "CODIGO_DEP"]
 CAMPOS_NOMBRE = ["DPTO_CNMBR", "dpto_cnmbr", "NOMBRE_DPT", "nombre_dpt", "DPTO_NOMBRE", "departamento", "NAME_1", "name"]
@@ -81,10 +85,11 @@ def asignar_codigos(gj: dict, deps: pd.DataFrame) -> dict:
     return gj
 
 
-def coropleta(gj: dict, df: pd.DataFrame, col: str, titulo: str, escala: str = "Reds",
+def coropleta(gj: dict, df: pd.DataFrame, col: str, titulo: str, escala=None,
               incluir_no_representativos: bool = False, formato=None) -> go.Figure:
     """Coropleta con los departamentos representativos coloreados y el resto en gris."""
     fmt = formato or (lambda v: f"{v:.1f}")
+    escala = escala or ESCALA_CALIDA
     rep = df if incluir_no_representativos else df[df["publicacion_anual_dane"]]
     gris = df[~df["cod_dane"].isin(rep["cod_dane"])]
     codigos_geo = {f["properties"]["cod_dane"] for f in gj["features"] if f["properties"].get("cod_dane")}
@@ -92,23 +97,24 @@ def coropleta(gj: dict, df: pd.DataFrame, col: str, titulo: str, escala: str = "
     if len(gris):
         fig.add_trace(go.Choropleth(
             geojson=gj, featureidkey="properties.cod_dane", locations=gris["cod_dane"], z=[0] * len(gris),
-            colorscale=[[0, "#e4e4e4"], [1, "#e4e4e4"]], showscale=False, marker_line_color="white", marker_line_width=0.6,
+            colorscale=[[0, "#ddd5c4"], [1, "#ddd5c4"]], showscale=False, marker_line_color=PAPEL, marker_line_width=0.6,
             customdata=gris[["departamento"]].values,
             hovertemplate="<b>%{customdata[0]}</b><br>Sin publicación anual del DANE: muestra no representativa<extra></extra>"))
     texto = [fmt(v) for v in rep[col]]
     fig.add_trace(go.Choropleth(
         geojson=gj, featureidkey="properties.cod_dane", locations=rep["cod_dane"], z=rep[col], colorscale=escala,
-        marker_line_color="white", marker_line_width=0.6, text=texto, customdata=rep[["departamento", "n_subutilizados"]].values,
+        marker_line_color=PAPEL, marker_line_width=0.6, text=texto, customdata=rep[["departamento", "n_subutilizados"]].values,
         colorbar=dict(title=dict(text=titulo, side="right"), thickness=12, len=0.75, outlinewidth=0),
         hovertemplate="<b>%{customdata[0]}</b><br>" + titulo + ": %{text}<br>Registros subutilizados en la muestra: %{customdata[1]:,}<extra></extra>"))
     narino = rep[rep["cod_dane"] == "52"]
     if len(narino) and "52" in codigos_geo:      # contorno de Nariño, departamento de estudio
         fig.add_trace(go.Choropleth(geojson=gj, featureidkey="properties.cod_dane", locations=["52"], z=[0],
                                     colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]], showscale=False,
-                                    marker_line_color="#111", marker_line_width=2.2, hoverinfo="skip"))
-    fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator", bgcolor="rgba(0,0,0,0)")
-    fig.update_layout(height=620, margin=dict(l=0, r=0, t=10, b=0), paper_bgcolor="rgba(0,0,0,0)",
-                      font=dict(family="Georgia, 'Times New Roman', serif", size=13))
+                                    marker_line_color=NOCHE, marker_line_width=2.6, hoverinfo="skip"))
+    fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator", bgcolor=PAPEL)
+    fig.update_layout(height=640, margin=dict(l=0, r=0, t=6, b=0), paper_bgcolor=PAPEL, separators=",.",
+                      font=dict(family="Inter, system-ui, sans-serif", size=13, color=TINTA),
+                      hoverlabel=dict(bgcolor="white", font=dict(color=TINTA)))
     return fig
 
 

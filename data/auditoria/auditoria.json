@@ -1,0 +1,2085 @@
+{
+ "fecha": "2026-11-28 10:26",
+ "verificaciones": [
+  {
+   "grupo": "Datos",
+   "verificacion": "Columnas de indicadores",
+   "obtenido": "completas",
+   "esperado": "completas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Sin vacíos en columnas clave de indicadores",
+   "obtenido": "0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Columnas de zona y sexo",
+   "obtenido": "completas",
+   "esperado": "completas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Sin vacíos en columnas clave de zona y sexo",
+   "obtenido": "0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Columnas de disimilitud",
+   "obtenido": "completas",
+   "esperado": "completas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Sin vacíos en columnas clave de disimilitud",
+   "obtenido": "0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Columnas de Oaxaca-Blinder",
+   "obtenido": "completas",
+   "esperado": "completas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Sin vacíos en columnas clave de Oaxaca-Blinder",
+   "obtenido": "0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Columnas de validación DANE",
+   "obtenido": "completas",
+   "esperado": "completas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Sin vacíos en columnas clave de validación DANE",
+   "obtenido": "0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Columnas de departamental",
+   "obtenido": "completas",
+   "esperado": "completas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Sin vacíos en columnas clave de departamental",
+   "obtenido": "0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Indicadores: 2 territorios × 5 años",
+   "obtenido": "10",
+   "esperado": "10",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Oaxaca-Blinder: 2 modelos × 2 especificaciones",
+   "obtenido": "4",
+   "esperado": "4",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Departamental 2022: 33 entidades",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Códigos DANE únicos de dos dígitos",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "24 entidades con publicación anual del DANE",
+   "obtenido": "24",
+   "esperado": "24",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Datos",
+   "verificacion": "Corpus del asistente en dos idiomas",
+   "obtenido": "278",
+   "esperado": "> 200",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · TGP",
+   "obtenido": "69.92",
+   "esperado": "69.92 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · TO",
+   "obtenido": "64.17",
+   "esperado": "64.17 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · LU1",
+   "obtenido": "8.22",
+   "esperado": "8.22 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · LU2",
+   "obtenido": "18.0",
+   "esperado": "18.0 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · LU3",
+   "obtenido": "16.5",
+   "esperado": "16.5 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · LU4",
+   "obtenido": "25.4",
+   "esperado": "25.4 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2021 · Latencia",
+   "obtenido": "70.57",
+   "esperado": "70.57 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · TGP",
+   "obtenido": "74.84",
+   "esperado": "74.84 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · TO",
+   "obtenido": "70.24",
+   "esperado": "70.24 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · LU1",
+   "obtenido": "6.14",
+   "esperado": "6.14 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · LU2",
+   "obtenido": "19.63",
+   "esperado": "19.63 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · LU3",
+   "obtenido": "12.85",
+   "esperado": "12.85 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · LU4",
+   "obtenido": "25.37",
+   "esperado": "25.37 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2022 · Latencia",
+   "obtenido": "77.51",
+   "esperado": "77.51 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · TGP",
+   "obtenido": "76.43",
+   "esperado": "76.43 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · TO",
+   "obtenido": "71.05",
+   "esperado": "71.05 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · LU1",
+   "obtenido": "7.05",
+   "esperado": "7.05 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · LU2",
+   "obtenido": "19.4",
+   "esperado": "19.4 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · LU3",
+   "obtenido": "13.17",
+   "esperado": "13.17 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · LU4",
+   "obtenido": "24.7",
+   "esperado": "24.7 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2023 · Latencia",
+   "obtenido": "73.34",
+   "esperado": "73.34 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · TGP",
+   "obtenido": "75.7",
+   "esperado": "75.7 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · TO",
+   "obtenido": "70.78",
+   "esperado": "70.78 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · LU1",
+   "obtenido": "6.5",
+   "esperado": "6.5 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · LU2",
+   "obtenido": "21.56",
+   "esperado": "21.56 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · LU3",
+   "obtenido": "13.0",
+   "esperado": "13.0 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · LU4",
+   "obtenido": "27.02",
+   "esperado": "27.02 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2024 · Latencia",
+   "obtenido": "77.63",
+   "esperado": "77.63 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · TGP",
+   "obtenido": "74.09",
+   "esperado": "74.09 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · TO",
+   "obtenido": "69.62",
+   "esperado": "69.62 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · LU1",
+   "obtenido": "6.03",
+   "esperado": "6.03 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · LU2",
+   "obtenido": "18.34",
+   "esperado": "18.34 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · LU3",
+   "obtenido": "11.89",
+   "esperado": "11.89 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · LU4",
+   "obtenido": "23.43",
+   "esperado": "23.43 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Nariño 2025 · Latencia",
+   "obtenido": "75.87",
+   "esperado": "75.87 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · TGP",
+   "obtenido": "64.78",
+   "esperado": "64.78 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · TO",
+   "obtenido": "55.86",
+   "esperado": "55.86 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · LU1",
+   "obtenido": "13.76",
+   "esperado": "13.76 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · LU2",
+   "obtenido": "20.82",
+   "esperado": "20.82 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · LU3",
+   "obtenido": "21.37",
+   "esperado": "21.37 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · LU4",
+   "obtenido": "27.81",
+   "esperado": "27.81 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2021 · Latencia",
+   "obtenido": "54.88",
+   "esperado": "54.88 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · TGP",
+   "obtenido": "63.63",
+   "esperado": "63.63 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · TO",
+   "obtenido": "56.5",
+   "esperado": "56.5 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · LU1",
+   "obtenido": "11.21",
+   "esperado": "11.21 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · LU2",
+   "obtenido": "17.3",
+   "esperado": "17.3 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · LU3",
+   "obtenido": "16.84",
+   "esperado": "16.84 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · LU4",
+   "obtenido": "22.54",
+   "esperado": "22.54 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2022 · Latencia",
+   "obtenido": "53.42",
+   "esperado": "53.42 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · TGP",
+   "obtenido": "64.14",
+   "esperado": "64.14 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · TO",
+   "obtenido": "57.62",
+   "esperado": "57.62 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · LU1",
+   "obtenido": "10.16",
+   "esperado": "10.16 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · LU2",
+   "obtenido": "15.97",
+   "esperado": "15.97 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · LU3",
+   "obtenido": "15.87",
+   "esperado": "15.87 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · LU4",
+   "obtenido": "21.31",
+   "esperado": "21.31 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2023 · Latencia",
+   "obtenido": "55.37",
+   "esperado": "55.37 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · TGP",
+   "obtenido": "63.91",
+   "esperado": "63.91 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · TO",
+   "obtenido": "57.42",
+   "esperado": "57.42 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · LU1",
+   "obtenido": "10.16",
+   "esperado": "10.16 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · LU2",
+   "obtenido": "15.86",
+   "esperado": "15.86 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · LU3",
+   "obtenido": "15.32",
+   "esperado": "15.32 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · LU4",
+   "obtenido": "20.69",
+   "esperado": "20.69 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2024 · Latencia",
+   "obtenido": "53.72",
+   "esperado": "53.72 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · TGP",
+   "obtenido": "64.3",
+   "esperado": "64.3 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · TO",
+   "obtenido": "58.58",
+   "esperado": "58.58 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · LU1",
+   "obtenido": "8.89",
+   "esperado": "8.89 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · LU2",
+   "obtenido": "14.41",
+   "esperado": "14.41 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · LU3",
+   "obtenido": "13.94",
+   "esperado": "13.94 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · LU4",
+   "obtenido": "19.15",
+   "esperado": "19.15 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 4 · Colombia 2025 · Latencia",
+   "obtenido": "56.14",
+   "esperado": "56.14 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "LU4 estricta Nariño 2025 (7.4)",
+   "obtenido": "18.48",
+   "esperado": "18.5 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "LU4 estricta Colombia 2025 (7.4)",
+   "obtenido": "14.6",
+   "esperado": "14.6 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Latencia estricta Nariño 2025 (7.4)",
+   "obtenido": "67.43",
+   "esperado": "67 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Latencia estricta Colombia 2025 (7.4)",
+   "obtenido": "39.21",
+   "esperado": "39 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Latencia Nariño 2022–2025, mínimo (7.3)",
+   "obtenido": "73.34",
+   "esperado": "73 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Latencia Nariño 2022–2025, máximo (7.3)",
+   "obtenido": "77.63",
+   "esperado": "78 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Latencia Colombia 2022–2025, mínimo (7.3)",
+   "obtenido": "53.42",
+   "esperado": "53 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Latencia Colombia 2022–2025, máximo (7.3)",
+   "obtenido": "56.14",
+   "esperado": "56 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Razón L/(1−L) Nariño, mínimo (7.3)",
+   "obtenido": "2.7509",
+   "esperado": "2.75 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Razón L/(1−L) Nariño, máximo (7.3)",
+   "obtenido": "3.4703",
+   "esperado": "3.47 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Razón L/(1−L) Colombia, mínimo (7.3)",
+   "obtenido": "1.1468",
+   "esperado": "1.15 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Razón L/(1−L) Colombia, máximo (7.3)",
+   "obtenido": "1.28",
+   "esperado": "1.28 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Brecha LU1 de menor magnitud (7.3)",
+   "obtenido": "-2.86",
+   "esperado": "-2.86 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Brecha LU1 de mayor magnitud (7.3)",
+   "obtenido": "-5.54",
+   "esperado": "-5.54 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Brecha LU4 mínima desde 2022 (7.3)",
+   "obtenido": "2.83",
+   "esperado": "2.83 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Brecha LU4 máxima (7.3)",
+   "obtenido": "6.33",
+   "esperado": "6.33 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Año de la brecha LU4 máxima (7.3)",
+   "obtenido": "2024.0",
+   "esperado": "2024 ± 0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Colombia D, mínimo (7.5)",
+   "obtenido": "43.86",
+   "esperado": "44 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Colombia D, máximo (7.5)",
+   "obtenido": "46.58",
+   "esperado": "47 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Colombia SIH, mínimo (7.5)",
+   "obtenido": "25.31",
+   "esperado": "25 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Colombia SIH, máximo (7.5)",
+   "obtenido": "27.2",
+   "esperado": "27 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Nariño SIH, mínimo (7.5)",
+   "obtenido": "46.69",
+   "esperado": "47 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Nariño SIH, máximo (7.5)",
+   "obtenido": "51.87",
+   "esperado": "52 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Nariño D, mínimo (7.5)",
+   "obtenido": "22.37",
+   "esperado": "22 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición Nariño D, máximo (7.5)",
+   "obtenido": "26.66",
+   "esperado": "27 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición FTP, mínimo (7.5)",
+   "obtenido": "25.75",
+   "esperado": "26 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Composición FTP, máximo (7.5)",
+   "obtenido": "29.84",
+   "esperado": "30 ± 0.5",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Subutilizados Nariño 2025 (7.2)",
+   "obtenido": "241864.0",
+   "esperado": "241864 ± 1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "PET Nariño 2025 (7.2)",
+   "obtenido": "1306384.0",
+   "esperado": "1306384 ± 1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · rural Nariño LU1",
+   "obtenido": "3.3",
+   "esperado": "3.3 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · rural Colombia LU1",
+   "obtenido": "7.4",
+   "esperado": "7.4 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · rural Nariño LU4",
+   "obtenido": "23.2",
+   "esperado": "23.2 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · rural Nariño latencia",
+   "obtenido": "86.6",
+   "esperado": "86.6 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · cabecera Nariño latencia",
+   "obtenido": "64.4",
+   "esperado": "64.4 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · cabecera Nariño LU1",
+   "obtenido": "10.6",
+   "esperado": "10.6 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · hombres Nariño TGP",
+   "obtenido": "85.3",
+   "esperado": "85.3 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · hombres Nariño LU4",
+   "obtenido": "18.3",
+   "esperado": "18.3 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · mujeres Nariño TGP",
+   "obtenido": "66.0",
+   "esperado": "66.0 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 6 · mujeres Nariño LU4",
+   "obtenido": "32.5",
+   "esperado": "32.5 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Mujeres − hombres LU4 Nariño (7.6)",
+   "obtenido": "14.2",
+   "esperado": "14.2 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Mujeres Nariño − Colombia LU4 (7.6)",
+   "obtenido": "4.8",
+   "esperado": "4.8 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A media Nariño",
+   "obtenido": "25.1381",
+   "esperado": "25.14 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A media resto",
+   "obtenido": "20.7361",
+   "esperado": "20.74 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A diferencia",
+   "obtenido": "4.402",
+   "esperado": "4.4 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A explicado",
+   "obtenido": "1.6854",
+   "esperado": "1.69 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A explicado (%)",
+   "obtenido": "38.2871",
+   "esperado": "38.3 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A no explicado",
+   "obtenido": "2.7166",
+   "esperado": "2.72 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A escolaridad",
+   "obtenido": "0.8636",
+   "esperado": "0.86 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A sexo",
+   "obtenido": "0.5043",
+   "esperado": "0.5 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A edad",
+   "obtenido": "0.2287",
+   "esperado": "0.23 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A zona",
+   "obtenido": "0.0704",
+   "esperado": "0.07 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B media Nariño",
+   "obtenido": "14.219",
+   "esperado": "14.22 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B media resto",
+   "obtenido": "6.1023",
+   "esperado": "6.1 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B diferencia",
+   "obtenido": "8.1166",
+   "esperado": "8.12 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B explicado",
+   "obtenido": "2.2604",
+   "esperado": "2.26 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B explicado (%)",
+   "obtenido": "27.8491",
+   "esperado": "27.8 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B no explicado",
+   "obtenido": "5.8562",
+   "esperado": "5.86 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B informalidad",
+   "obtenido": "1.8702",
+   "esperado": "1.87 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B posición",
+   "obtenido": "0.6224",
+   "esperado": "0.62 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B rama",
+   "obtenido": "-0.1973",
+   "esperado": "-0.2 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B escolaridad",
+   "obtenido": "-0.2295",
+   "esperado": "-0.23 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A lineal explicado (%)",
+   "obtenido": "37.0809",
+   "esperado": "37.1 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B lineal explicado (%)",
+   "obtenido": "28.9136",
+   "esperado": "28.9 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · A lineal explicado (pp)",
+   "obtenido": "1.6323",
+   "esperado": "1.63 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Tabla 7 · B lineal explicado (pp)",
+   "obtenido": "2.3468",
+   "esperado": "2.35 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Validación DANE · desviación máxima de LU1 (7.1)",
+   "obtenido": "0.15",
+   "esperado": "0.15 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Figura 3b · ocupados · Sexo",
+   "obtenido": "0.03",
+   "esperado": "0.03 ± 0.001",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Figura 3b · ocupados · Edad",
+   "obtenido": "0.06",
+   "esperado": "0.06 ± 0.001",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Figura 3b · ocupados · Escolaridad",
+   "obtenido": "0.21",
+   "esperado": "0.21 ± 0.001",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Figura 3b · ocupados · Rama de actividad",
+   "obtenido": "0.28",
+   "esperado": "0.28 ± 0.001",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Figura 3b · ocupados · Informalidad (pensión)",
+   "obtenido": "0.26",
+   "esperado": "0.26 ± 0.001",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Artículo",
+   "verificacion": "Figura 3b · ocupados · Posición ocupacional",
+   "obtenido": "0.23",
+   "esperado": "0.23 ± 0.001",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Nariño 2021",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Nariño 2021",
+   "obtenido": "100.0",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Nariño 2021",
+   "obtenido": "29.43",
+   "esperado": "29.430000000000007 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Nariño 2022",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Nariño 2022",
+   "obtenido": "100.01",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Nariño 2022",
+   "obtenido": "22.49",
+   "esperado": "22.489999999999995 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Nariño 2023",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Nariño 2023",
+   "obtenido": "100.01",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Nariño 2023",
+   "obtenido": "26.66",
+   "esperado": "26.659999999999997 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Nariño 2024",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Nariño 2024",
+   "obtenido": "99.99",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Nariño 2024",
+   "obtenido": "22.37",
+   "esperado": "22.370000000000005 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Nariño 2025",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Nariño 2025",
+   "obtenido": "99.99",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Nariño 2025",
+   "obtenido": "24.13",
+   "esperado": "24.129999999999995 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Colombia 2021",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Colombia 2021",
+   "obtenido": "100.0",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Colombia 2021",
+   "obtenido": "45.12",
+   "esperado": "45.12 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Colombia 2022",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Colombia 2022",
+   "obtenido": "100.0",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Colombia 2022",
+   "obtenido": "46.58",
+   "esperado": "46.58 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Colombia 2023",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Colombia 2023",
+   "obtenido": "100.0",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Colombia 2023",
+   "obtenido": "44.63",
+   "esperado": "44.63 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Colombia 2024",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Colombia 2024",
+   "obtenido": "100.01",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Colombia 2024",
+   "obtenido": "46.28",
+   "esperado": "46.28 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Jerarquía LU · Colombia 2025",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Composición suma 100 · Colombia 2025",
+   "obtenido": "100.0",
+   "esperado": "100 ± 0.05",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Participación de D = 100 − latencia · Colombia 2025",
+   "obtenido": "43.86",
+   "esperado": "43.86 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Explicado + no explicado = diferencia · A logit",
+   "obtenido": "4.402",
+   "esperado": "4.402 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Diferencia = media Nariño − media resto · A logit",
+   "obtenido": "4.402",
+   "esperado": "4.402 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Suma del detalle = explicado · A logit",
+   "obtenido": "1.6854",
+   "esperado": "1.6854 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Explicado + no explicado = diferencia · A MLP",
+   "obtenido": "4.402",
+   "esperado": "4.402 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Diferencia = media Nariño − media resto · A MLP",
+   "obtenido": "4.402",
+   "esperado": "4.402 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Suma del detalle = explicado · A MLP",
+   "obtenido": "1.6322",
+   "esperado": "1.6323 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Explicado + no explicado = diferencia · B logit",
+   "obtenido": "8.1166",
+   "esperado": "8.1166 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Diferencia = media Nariño − media resto · B logit",
+   "obtenido": "8.1167",
+   "esperado": "8.1166 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Suma del detalle = explicado · B logit",
+   "obtenido": "2.2604",
+   "esperado": "2.2604 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Explicado + no explicado = diferencia · B MLP",
+   "obtenido": "8.1166",
+   "esperado": "8.1166 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Diferencia = media Nariño − media resto · B MLP",
+   "obtenido": "8.1167",
+   "esperado": "8.1166 ± 0.01",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Suma del detalle = explicado · B MLP",
+   "obtenido": "2.3469",
+   "esperado": "2.3468 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Brecha LU4 = Nariño − Colombia · 2021",
+   "obtenido": "-2.41",
+   "esperado": "-2.41 ± 0.006",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Brecha LU4 = Nariño − Colombia · 2022",
+   "obtenido": "2.83",
+   "esperado": "2.830000000000002 ± 0.006",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Brecha LU4 = Nariño − Colombia · 2023",
+   "obtenido": "3.39",
+   "esperado": "3.3900000000000006 ± 0.006",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Brecha LU4 = Nariño − Colombia · 2024",
+   "obtenido": "6.33",
+   "esperado": "6.329999999999998 ± 0.006",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Identidades",
+   "verificacion": "Brecha LU4 = Nariño − Colombia · 2025",
+   "obtenido": "4.28",
+   "esperado": "4.280000000000001 ± 0.006",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · TGP = Tabla 4",
+   "obtenido": "74.84",
+   "esperado": "74.84 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · TO = Tabla 4",
+   "obtenido": "70.2414",
+   "esperado": "70.24 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · LU1 = Tabla 4",
+   "obtenido": "6.1446",
+   "esperado": "6.14 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · LU2 = Tabla 4",
+   "obtenido": "19.6332",
+   "esperado": "19.63 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · LU3 = Tabla 4",
+   "obtenido": "12.847",
+   "esperado": "12.85 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · LU4 = Tabla 4",
+   "obtenido": "25.3724",
+   "esperado": "25.37 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · Latencia = Tabla 4",
+   "obtenido": "77.5118",
+   "esperado": "77.51 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Departamental",
+   "verificacion": "Mapa 2022 · Nariño · LU4 = Tabla 4",
+   "obtenido": "25.3724",
+   "esperado": "25.37 ± 0.005",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Sin cierre el efecto es cero · A",
+   "obtenido": "-0.0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Cierre total = − componente explicado · A",
+   "obtenido": "-1.6854",
+   "esperado": "-1.6854 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Fracciones fuera de rango se acotan a 100 % · A",
+   "obtenido": "-1.6854",
+   "esperado": "-1.6854 ± 1e-09",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Fracciones negativas se acotan a 0 · A",
+   "obtenido": "-0.0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Respuesta monótona en la fracción de cierre · A · ESCOLARIDAD",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "|efecto| ≤ suma de |contribuciones| · A",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Sin cierre el efecto es cero · B",
+   "obtenido": "-0.0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Cierre total = − componente explicado · B",
+   "obtenido": "-2.2604",
+   "esperado": "-2.2604 ± 0.02",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Fracciones fuera de rango se acotan a 100 % · B",
+   "obtenido": "-2.2604",
+   "esperado": "-2.2604 ± 1e-09",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Fracciones negativas se acotan a 0 · B",
+   "obtenido": "-0.0",
+   "esperado": "0",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Respuesta monótona en la fracción de cierre · B · INFORMAL",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "|efecto| ≤ suma de |contribuciones| · B",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Canal de inversión acotado a [0, 1]",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Canal de inversión: 10 % × 0,5 = 5 % de cierre",
+   "obtenido": "0.05",
+   "esperado": "0.05 ± 1e-12",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Impulso-respuesta permanente parte de 0",
+   "obtenido": "-0.0",
+   "esperado": "0.0 ± 1e-12",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "A la vida media se alcanza el 50 % del efecto",
+   "obtenido": "50.0",
+   "esperado": "50.0 ± 1e-09",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "La respuesta permanente nunca sobrepasa el efecto de largo plazo",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "La respuesta transitoria decae monótonamente",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Simulador",
+   "verificacion": "Parámetros extremos se acotan (sin explosión)",
+   "obtenido": "21",
+   "esperado": "≤ 21 periodos",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Qué es la LUA 1?»",
+   "obtenido": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabaj…",
+   "esperado": "contiene «tasa de desocupación»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Cuánto es la latencia en la zona rural de Nariño?»",
+   "obtenido": "En los centros poblados y el rural disperso de Nariño la desocupación promedia 3,3 % —meno…",
+   "esperado": "contiene «86,6»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Por qué la brecha cambia de signo entre LU1 y LU4?»",
+   "obtenido": "La brecha departamental cambia de signo entre ambos indicadores desde 2022, y ese cambio n…",
+   "esperado": "contiene «cambia de signo»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Qué explica la descomposición de Oaxaca-Blinder?»",
+   "obtenido": "La descomposición de Oaxaca-Blinder matiza esa lectura. [2] La descomposición de Oaxaca-Bl…",
+   "esperado": "contiene «38,3»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Cómo funciona el simulador?»",
+   "obtenido": "El simulador no reestima modelos. Parte de las contribuciones explicadas por variable de l…",
+   "esperado": "contiene «no reestima»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Quiénes integran el equipo y qué rol tiene cada uno?»",
+   "obtenido": "Equipo y roles: el equipo investigador lo integran Geovanny Andrés Betancourt Andrade, aná…",
+   "esperado": "contiene «Betancourt»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Rechaza pregunta fuera del artículo: «¿Cuál es la capital de Francia?»",
+   "obtenido": "rechazada",
+   "esperado": "rechazada",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Rechaza pregunta fuera del artículo: «¿Quién ganó el mundial de fútbol?»",
+   "obtenido": "rechazada",
+   "esperado": "rechazada",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Sin clave de API funciona en modo extractivo",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "La coropleta se construye con geometría vectorial local",
+   "obtenido": "3 capas",
+   "esperado": "≥ 2 capas",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Sin dependencias de Mapbox ni teselas externas",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Geometría de Colombia presente en data/geo/",
+   "obtenido": "falta: ejecutar scripts/descargar_geo.py",
+   "esperado": "archivo local",
+   "ok": null,
+   "estado": "Pendiente"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Texto sobre fondo",
+   "obtenido": "13.83:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Texto sobre tarjeta",
+   "obtenido": "15.34:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Texto secundario sobre tarjeta",
+   "obtenido": "5.88:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Acento terracota sobre tarjeta",
+   "obtenido": "5.36:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Texto claro sobre barra lateral",
+   "obtenido": "12.66:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Texto blanco sobre portada",
+   "obtenido": "12.36:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «portada» se ejecuta sin errores",
+   "obtenido": "0 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «equipo» se ejecuta sin errores",
+   "obtenido": "0 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «resultados-medicion» se ejecuta sin errores",
+   "obtenido": "8 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «resultados-estructura» se ejecuta sin errores",
+   "obtenido": "4 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «mapa» se ejecuta sin errores",
+   "obtenido": "1 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «simulador» se ejecuta sin errores",
+   "obtenido": "2 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «asistente» se ejecuta sin errores",
+   "obtenido": "0 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Páginas",
+   "verificacion": "La página «metodologia» se ejecuta sin errores",
+   "obtenido": "0 gráficos",
+   "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  }
+ ]
+}

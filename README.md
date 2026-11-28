@@ -14,41 +14,70 @@ Asesor: Julio César Riascos Hermoza. Los roles se editan en `src/contenido.py`.
 
 ## Qué contiene la app
 
-| Sección | Contenido |
-|---|---|
-| Inicio y equipo | Indicadores clave, resumen ejecutivo accesible, créditos y roles, alineación con la rúbrica |
-| Resultados clave | Los tres enfoques confrontados: LU1–LU4 y latencia, índice de disimilitud, Oaxaca-Blinder |
-| Mapa territorial | Coropleta departamental con geometría local (sin API keys), tabla y lectura interpretativa |
-| Econometría planeativa | Elasticidades de cierre derivadas de la Tabla 7, escenarios acotados y trayectoria impulso-respuesta |
-| Asistente investigativo | Chat con recuperación BM25 sobre el artículo; LLM opcional con `st.secrets`; respaldo extractivo |
-| Metodología y trazabilidad | Ficha técnica, glosario, limitaciones, origen de cada archivo de datos y cita |
+Navegación en cuatro bloques, en el orden argumentativo del artículo:
 
-**Principios.** La app no reestima modelos ni usa datos sintéticos. Cada cifra proviene del artículo o de la corrida
-auditada de la GEIH (145 verificaciones superadas). Los únicos parámetros que no salen del artículo —vida media del
-ajuste y traspaso de la inversión en el simulador— están rotulados en pantalla como supuestos del usuario.
+| Bloque | Página | Contenido |
+|---|---|---|
+| Presentación | Portada | Hallazgos centrales, resumen ejecutivo accesible y guía de recorrido |
+| | Equipo, hipótesis y rúbrica | Autoría y roles, hipótesis H1–H3, tres enfoques y alineación con cada criterio de la rúbrica |
+| Resultados | I · Medición y latencia | Enfoque 1: validación con el DANE, LU1–LU4, brecha y latencia, sensibilidad, composición, zona y sexo |
+| | II · Estructura y explicación | Enfoques 2 y 3: disimilitud, Oaxaca-Blinder, robustez y confrontación de los tres enfoques |
+| Herramientas | Mapa territorial | Coropleta departamental con geometría local (sin API keys), ranking y advertencias de representatividad |
+| | Econometría planeativa | Elasticidades de cierre derivadas de la Tabla 7, escenarios acotados y trayectoria impulso-respuesta |
+| | Asistente investigativo | Chat con recuperación BM25 sobre el artículo; LLM opcional con `st.secrets`; respaldo extractivo |
+| Referencia | Metodología y trazabilidad | Ficha técnica, glosario, limitaciones, origen de cada dato y resultado de la auditoría |
+
+**Principios.** La app no reestima modelos ni usa datos sintéticos. Las cifras de los textos de lectura se calculan desde
+los datos (`src/hallazgos.py`) y la auditoría las compara con el artículo. Los únicos parámetros que no salen del
+artículo —vida media del ajuste y traspaso de la inversión en el simulador— están rotulados como supuestos del usuario.
+
+**Diseño.** Fondo arena, tarjetas marfil con sombra suave, barra lateral azul noche y acentos terracota (Nariño) frente a
+azul (Colombia); títulos en Fraunces y texto en Inter. Tablas en estilo APA, figuras y tablas numeradas por página
+(I.1, II.1…) con su correspondencia en el artículo. Los contrastes de color cumplen WCAG AA (verificado en la auditoría).
+
+## Auditoría
+
+```bash
+python scripts/auditoria.py
+```
+
+Comprueba 260 puntos en nueve grupos —datos, concordancia con el artículo, identidades contables, mapa departamental,
+simulador, asistente, mapa, contraste de color y ejecución de las ocho páginas— y escribe `AUDITORIA.md` y
+`data/auditoria/auditoria.json`, que la página de Metodología muestra. La única verificación pendiente en la entrega es
+la geometría de Colombia, que se agrega con `scripts/descargar_geo.py`.
 
 ## Estructura
 
 ```
-├── app.py                          # interfaz y navegación
+├── app.py                          # configuración, sistema visual y navegación
 ├── requirements.txt
+├── AUDITORIA.md                    # resultado de la última auditoría
+├── assets/                         # logotipo e ícono de la barra lateral (SVG)
 ├── .streamlit/
-│   ├── config.toml                 # tema académico
+│   ├── config.toml                 # tema: paleta, barra lateral y bordes
 │   └── secrets.toml.example        # clave opcional del asistente
+├── paginas/                        # una página por archivo
+│   ├── portada.py · equipo.py
+│   ├── resultados_medicion.py · resultados_estructura.py
+│   ├── mapa.py · simulador_pagina.py · asistente_pagina.py
+│   └── metodologia.py
 ├── src/
 │   ├── datos.py                    # carga de datos y formato con coma decimal
-│   ├── contenido.py                # textos, equipo, rúbrica, glosario
-│   ├── estilos.py                  # CSS y componentes visuales
+│   ├── hallazgos.py                # cifras de los textos, calculadas desde los datos
+│   ├── contexto.py                 # hallazgos en caché y formato de rangos
+│   ├── contenido.py                # textos, equipo, hipótesis, rúbrica, glosario
+│   ├── estilos.py                  # CSS y componentes (portada, tarjetas, tablas APA, notas)
 │   ├── graficos.py                 # gráficos Plotly
-│   ├── mapas.py                    # lectura de geometría (geopandas) y coropleta sin token
-│   ├── geodatos.py                 # descarga/convertidor de la geometría departamental
+│   ├── mapas.py · geodatos.py      # geometría local y coropleta sin token
 │   ├── simulador.py                # econometría planeativa (sin estimación en vivo)
 │   └── asistente.py                # BM25, respuesta extractiva y LLM opcional
 ├── data/
-│   ├── articulo/                   # Tablas 4–7, disimilitud y corpus del artículo
+│   ├── articulo/                   # Tablas 4–7, validación DANE, disimilitud y corpus del artículo
 │   ├── departamental/              # indicadores por departamento (cálculo complementario)
+│   ├── auditoria/                  # resultado de la auditoría (JSON)
 │   └── geo/                        # geometría de Colombia (se agrega con el script)
 └── scripts/
+    ├── auditoria.py                # auditoría automática
     ├── descargar_geo.py            # obtiene o convierte la geometría departamental
     ├── colab_geih_completo.py      # pipeline auditado GEIH 2022–2025 (Colab)
     └── indicadores_departamentales_colab.py   # extiende el mapa a 2022–2025
@@ -62,10 +91,11 @@ cd <repositorio>
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/descargar_geo.py                         # geometría de Colombia en data/geo/
+python scripts/auditoria.py                            # opcional: verifica la app en su entorno
 streamlit run app.py
 ```
 
-Use Python 3.11 o 3.12.
+Use Python 3.11 o 3.12 y Streamlit 1.46 o posterior (tema de la barra lateral).
 
 ## Geometría de Colombia (mapa sin API keys)
 

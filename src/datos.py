@@ -68,6 +68,12 @@ def oaxaca() -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
+def validacion() -> pd.DataFrame:
+    """LU1, TGP y TO del artículo frente a las cifras anuales publicadas por el DANE (sección 7.1)."""
+    return pd.read_csv(ARTICULO / "validacion_dane.csv")
+
+
+@st.cache_data(show_spinner=False)
 def corpus() -> list[dict]:
     with open(ARTICULO / "corpus_articulo.json", encoding="utf-8") as fh:
         return json.load(fh)

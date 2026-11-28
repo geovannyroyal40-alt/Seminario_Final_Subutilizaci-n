@@ -22,32 +22,16 @@ EQUIPO = [
      "detalle": "Organización de tablas y figuras, redacción de resultados, discusión y recomendaciones para la medición oficial."},
 ]
 
-RESUMEN_ACCESIBLE = [
-    ("La pregunta",
-     "¿Mide bien la tasa de desempleo cuánta gente en Nariño necesita más trabajo? El estudio compara Nariño con el país "
-     "usando la Gran Encuesta Integrada de Hogares (GEIH) del DANE entre 2021 y 2025."),
-    ("Lo que se encontró",
-     "Nariño tiene menos desempleo que el país (6,0 % frente a 8,9 % en 2025), pero cuando se suman las personas que trabajan "
-     "menos horas de las que quieren y quienes desean trabajar sin estar buscando, la subutilización de Nariño (LU4) es mayor: "
-     "23,4 % frente a 19,2 %. La brecha cambia de signo según el indicador."),
-    ("Por qué importa",
-     "Entre el 73 % y el 78 % de las personas subutilizadas de Nariño no aparecen en la tasa de desempleo (2022–2025). "
-     "La mayoría trabaja, pero menos horas de las que desea: la holgura está dentro del empleo, sobre todo en la zona rural."),
-    ("Qué la explica",
-     "Las diferencias de composición (escolaridad, informalidad, posición ocupacional) explican menos del 40 % de la brecha. "
-     "La mayor parte queda sin explicar por las características observadas, lo que orienta la agenda de investigación."),
-]
-
 KPI_NOTA = "Cifras de 2025 salvo indicación. Fuente: artículo, Tablas 4 y 7; GEIH-DANE, cálculos de los autores."
 
 RUBRICA = [
     ("Calidad de redacción y estilo académico", "10 %", "Textos de la app en tercera persona, sin juicios de valor; glosario de conceptos.", "Toda la app"),
-    ("Estructura y coherencia del artículo", "10 %", "Navegación que sigue la estructura del artículo: problema → método → resultados → discusión.", "Inicio · Resultados"),
-    ("Justificación, problema y marco teórico", "10 %", "Resumen accesible y definición de la gradación LU1–LU4 (OIT, 2013).", "Inicio · Metodología"),
-    ("Estado del arte y confrontación de enfoques", "15 %", "Los tres enfoques confrontados se presentan por separado con sus resultados.", "Resultados (pestañas por enfoque)"),
-    ("Desarrollo metodológico y resultados", "20 %", "Cifras trazables a las Tablas 4–7; auditoría de 145 verificaciones; datos descargables.", "Resultados · Metodología"),
-    ("Discusión y conclusiones", "20 %", "Lectura interpretativa de cada gráfico y síntesis de hallazgos.", "Resultados · Asistente"),
-    ("Normas editoriales, formato y extensión", "5 %", "Citas APA 7 en las notas y referencias del artículo.", "Metodología"),
+    ("Estructura y coherencia del artículo", "10 %", "Navegación que sigue la estructura del artículo: problema → método → resultados → discusión.", "Portada · Resultados I y II"),
+    ("Justificación, problema y marco teórico", "10 %", "Resumen accesible y definición de la gradación LU1–LU4 (OIT, 2013).", "Portada · Equipo y rúbrica · Metodología"),
+    ("Estado del arte y confrontación de enfoques", "15 %", "Los tres enfoques confrontados se presentan por separado con sus resultados.", "Resultados I y II"),
+    ("Desarrollo metodológico y resultados", "20 %", "Cifras trazables a las Tablas 4–7; auditoría de 145 verificaciones; datos descargables.", "Resultados I y II · Metodología"),
+    ("Discusión y conclusiones", "20 %", "Lectura interpretativa de cada gráfico y síntesis de hallazgos.", "Resultados II · Asistente"),
+    ("Normas editoriales, formato y extensión", "5 %", "Tablas y figuras numeradas con notas de fuente; citas en APA 7.", "Toda la app · Metodología"),
     ("Productos tecnológicos asociados", "10 %", "Código reproducible, observatorio con mapa, simulador planeativo y asistente RAG.", "Mapa · Simulador · Asistente"),
 ]
 
@@ -80,3 +64,36 @@ LIMITACIONES = [
 CITA = ("Benítez Villota, C. S., Acosta López, A. G., y Betancourt Andrade, G. A. (2026). *Subutilización de la fuerza de trabajo "
         "en Nariño y Colombia: medición, latencia, estructura laboral y brechas frente a la desocupación (2021–2025)* "
         "[Artículo de seminario]. Programa de Economía, Universidad de Nariño.")
+
+
+HIPOTESIS = [
+    ("H1", "La latencia de la subutilización en Nariño es mayor que la nacional, de modo que la brecha departamental cambia de signo entre LU1 y LU4.",
+     "Consistente: Enfoque 1 (Resultados I)."),
+    ("H2", "La disimilitud entre ambas poblaciones es mayor en las variables de estructura laboral que en las sociodemográficas.",
+     "Consistente: Enfoque 2 (Resultados II)."),
+    ("H3", "La diferencia en la probabilidad de subutilización entre Nariño y el resto del país no se explica en su mayor parte por la composición.",
+     "Consistente: Enfoque 3 (Resultados II)."),
+]
+
+# Tabla 2 del artículo: confrontación de los tres enfoques metodológicos
+CONFRONTACION = [
+    ("Pregunta que responde", "Magnitud de la subutilización y fracción no registrada por la desocupación",
+     "Dimensiones en que difieren las distribuciones de ambas poblaciones",
+     "Parte de la diferencia en la probabilidad de subutilización asociada con características y con coeficientes"),
+    ("Referencias", "OIT (2013)", "Duncan y Duncan (1955)", "Oaxaca (1973); Blinder (1973); Fairlie (2005); Yun (2004)"),
+    ("Supuestos", "Identificación correcta de búsqueda, disponibilidad y deseo de más horas",
+     "Ninguno de forma funcional; comparación univariada", "Especificación correcta; elección de la estructura de referencia"),
+    ("Limitaciones", "Cuenta personas, no horas; restricción del cuestionario sobre la disponibilidad",
+     "Sesgo al alza con celdas pequeñas; no controla covariación", "Componente no explicado sin lectura causal; dependencia de la referencia"),
+]
+
+RECORRIDO = [
+    "<b>Portada</b>: los hallazgos en cuatro tarjetas y en lenguaje no técnico.",
+    "<b>Equipo y rúbrica</b>: quién hizo qué, hipótesis y cómo responde el proyecto a cada criterio de evaluación.",
+    "<b>Resultados I</b>: medición — LU1 a LU4, validación con el DANE, latencia, brecha, sensibilidad, composición, zona y sexo.",
+    "<b>Resultados II</b>: estructura y explicación — disimilitud, Oaxaca-Blinder y confrontación de los tres enfoques.",
+    "<b>Mapa territorial</b>: Nariño frente a los demás departamentos, con datos y advertencias de representatividad.",
+    "<b>Econometría planeativa</b>: escenarios acotados construidos sobre la descomposición del artículo.",
+    "<b>Asistente</b>: preguntas sobre el artículo con respuestas citadas.",
+    "<b>Metodología</b>: ficha técnica, glosario, limitaciones, trazabilidad y auditoría de la aplicación.",
+]
