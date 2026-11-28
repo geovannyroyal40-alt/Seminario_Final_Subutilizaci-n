@@ -1,0 +1,9 @@
+dimension,categoria,territorio,TGP,TO,LU1,LU4,Latencia
+Zona,Cabecera,Nariño,71.5,63.9,10.6,27.7,64.4
+Zona,Cabecera,Colombia,65.0,58.0,10.8,20.7,50.9
+Zona,Centros poblados y rural disperso,Nariño,78.4,75.8,3.3,23.2,86.6
+Zona,Centros poblados y rural disperso,Colombia,60.4,56.0,7.4,21.8,68.7
+Sexo,Hombres,Nariño,85.3,81.8,4.2,18.3,77.7
+Sexo,Hombres,Colombia,76.6,70.4,8.1,15.5,49.4
+Sexo,Mujeres,Nariño,66.0,60.0,9.1,32.5,75.1
+Sexo,Mujeres,Colombia,52.4,45.7,12.8,27.7,58.3

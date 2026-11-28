@@ -1,0 +1,16 @@
+poblacion,variable,D,periodo,indicativo_celdas_pequenas
+Ocupados,Sexo,0.03,2021–2025,False
+Ocupados,Edad,0.06,2021–2025,False
+Ocupados,Escolaridad,0.21,2021–2025,False
+Ocupados,Rama de actividad,0.28,2021–2025,False
+Ocupados,Informalidad (pensión),0.26,2021–2025,False
+Ocupados,Posición ocupacional,0.23,2021–2025,False
+Subocupados por horas,Sexo,0.01,2021–2025,False
+Subocupados por horas,Edad,0.02,2021–2025,False
+Subocupados por horas,Escolaridad,0.15,2021–2025,False
+Subocupados por horas,Rama de actividad,0.29,2021–2025,True
+Subocupados por horas,Informalidad (pensión),0.05,2021–2025,False
+Subocupados por horas,Posición ocupacional,0.08,2021–2025,True
+Subutilizados (total),Sexo,0.03,2022–2025,False
+Subutilizados (total),Edad,0.02,2022–2025,False
+Subutilizados (total),Escolaridad,0.14,2022–2025,False

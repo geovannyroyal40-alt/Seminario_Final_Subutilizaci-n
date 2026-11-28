@@ -1,0 +1,108 @@
+# Subutilización de la fuerza de trabajo en Nariño y Colombia (2021–2025)
+
+Aplicación web en **Streamlit** que presenta, visualiza y explica los resultados del artículo
+*Subutilización de la fuerza de trabajo en Nariño y Colombia: medición, latencia, estructura laboral y brechas
+frente a la desocupación (2021–2025)* — Seminario de Investigación Regional 2, Programa de Economía, Universidad de Nariño.
+
+| Integrante | Rol |
+|---|---|
+| Geovanny Andrés Betancourt Andrade | Análisis de datos y modelamiento econométrico |
+| Cristian Santiago Benítez Villota | Revisión de literatura, marco conceptual y contextualización socioeconómica |
+| Andrés Geovanny Acosta López | Sistematización de indicadores laborales, redacción de resultados y síntesis de políticas |
+
+Asesor: Julio César Riascos Hermoza. Los roles se editan en `src/contenido.py`.
+
+## Qué contiene la app
+
+| Sección | Contenido |
+|---|---|
+| Inicio y equipo | Indicadores clave, resumen ejecutivo accesible, créditos y roles, alineación con la rúbrica |
+| Resultados clave | Los tres enfoques confrontados: LU1–LU4 y latencia, índice de disimilitud, Oaxaca-Blinder |
+| Mapa territorial | Coropleta departamental con geometría local (sin API keys), tabla y lectura interpretativa |
+| Econometría planeativa | Elasticidades de cierre derivadas de la Tabla 7, escenarios acotados y trayectoria impulso-respuesta |
+| Asistente investigativo | Chat con recuperación BM25 sobre el artículo; LLM opcional con `st.secrets`; respaldo extractivo |
+| Metodología y trazabilidad | Ficha técnica, glosario, limitaciones, origen de cada archivo de datos y cita |
+
+**Principios.** La app no reestima modelos ni usa datos sintéticos. Cada cifra proviene del artículo o de la corrida
+auditada de la GEIH (145 verificaciones superadas). Los únicos parámetros que no salen del artículo —vida media del
+ajuste y traspaso de la inversión en el simulador— están rotulados en pantalla como supuestos del usuario.
+
+## Estructura
+
+```
+├── app.py                          # interfaz y navegación
+├── requirements.txt
+├── .streamlit/
+│   ├── config.toml                 # tema académico
+│   └── secrets.toml.example        # clave opcional del asistente
+├── src/
+│   ├── datos.py                    # carga de datos y formato con coma decimal
+│   ├── contenido.py                # textos, equipo, rúbrica, glosario
+│   ├── estilos.py                  # CSS y componentes visuales
+│   ├── graficos.py                 # gráficos Plotly
+│   ├── mapas.py                    # lectura de geometría (geopandas) y coropleta sin token
+│   ├── geodatos.py                 # descarga/convertidor de la geometría departamental
+│   ├── simulador.py                # econometría planeativa (sin estimación en vivo)
+│   └── asistente.py                # BM25, respuesta extractiva y LLM opcional
+├── data/
+│   ├── articulo/                   # Tablas 4–7, disimilitud y corpus del artículo
+│   ├── departamental/              # indicadores por departamento (cálculo complementario)
+│   └── geo/                        # geometría de Colombia (se agrega con el script)
+└── scripts/
+    ├── descargar_geo.py            # obtiene o convierte la geometría departamental
+    ├── colab_geih_completo.py      # pipeline auditado GEIH 2022–2025 (Colab)
+    └── indicadores_departamentales_colab.py   # extiende el mapa a 2022–2025
+```
+
+## Ejecución local
+
+```bash
+git clone https://github.com/<usuario>/<repositorio>.git
+cd <repositorio>
+python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python scripts/descargar_geo.py                         # geometría de Colombia en data/geo/
+streamlit run app.py
+```
+
+Use Python 3.11 o 3.12.
+
+## Geometría de Colombia (mapa sin API keys)
+
+El mapa se dibuja con `plotly.graph_objects.Choropleth` sobre polígonos locales, sin Mapbox ni teselas externas.
+
+1. **Automático:** `python scripts/descargar_geo.py` prueba fuentes públicas sin clave, valida que haya al menos 30
+   polígonos y guarda `data/geo/colombia_departamentos.geojson`.
+2. **Oficial (DANE):** descargue del Geoportal del DANE el Marco Geoestadístico Nacional (MGN), nivel departamento, y
+   conviértalo con `python scripts/descargar_geo.py --shp RUTA/MGN_DPTO_POLITICO.shp`.
+3. **Confirme el archivo en Git** (`git add data/geo/colombia_departamentos.geojson`) para que la app desplegada lo lea
+   localmente. Si falta, la app muestra la tabla y un botón para descargarlo; nunca un mapa en blanco.
+
+## Datos departamentales
+
+El artículo compara Nariño con el total nacional. El mapa usa un **cálculo complementario** con el mismo protocolo
+auditado sobre la GEIH 2022: Nariño y el total nacional coinciden con la Tabla 4 del artículo. Los nueve departamentos
+sin publicación anual del DANE (Arauca, Casanare, Putumayo, San Andrés, Amazonas, Guainía, Guaviare, Vaupés, Vichada)
+aparecen en gris por defecto porque su muestra no representa al departamento.
+
+Para extender el mapa a 2022–2025: en Colab, ejecute `scripts/colab_geih_completo.py` sobre la carpeta
+`Base_seminario` y luego `scripts/indicadores_departamentales_colab.py`. Copie el CSV resultante a
+`data/departamental/`; la app habilita el selector de año automáticamente.
+
+## Despliegue en Streamlit Community Cloud
+
+1. Suba el repositorio a GitHub, con `data/geo/colombia_departamentos.geojson` incluido.
+2. En <https://share.streamlit.io> elija **Create app › Deploy a public app from GitHub**, seleccione el repositorio, la
+   rama y `app.py`.
+3. En **Advanced settings**, elija Python 3.12.
+4. Opcional: en **Secrets**, pegue `ANTHROPIC_API_KEY = "..."` para respuestas redactadas por el asistente. Sin clave,
+   el asistente responde en modo extractivo.
+5. Pulse **Deploy**.
+
+## Cita
+
+Benítez Villota, C. S., Acosta López, A. G., y Betancourt Andrade, G. A. (2026). *Subutilización de la fuerza de trabajo
+en Nariño y Colombia: medición, latencia, estructura laboral y brechas frente a la desocupación (2021–2025)* [Artículo de
+seminario]. Programa de Economía, Universidad de Nariño.
+
+Datos: Gran Encuesta Integrada de Hogares (GEIH), DANE. Cálculos de los autores.
