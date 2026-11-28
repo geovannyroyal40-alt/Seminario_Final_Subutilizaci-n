@@ -1,10 +1,10 @@
 # Auditoría de la aplicación
 
-Fecha: 2026-11-28 10:45 · Python 3.13.18 · streamlit no instalado · plotly no instalado · pandas 3.0.5
+Fecha: 2026-11-28 15:04 · Python 3.13.18 · streamlit 1.67.0 · plotly 7.2.0 · pandas 3.0.5
 
 Ejecute `python scripts/auditoria.py` tras instalar `requirements.txt` para repetirla en su entorno: con Plotly instalado, la prueba de páginas valida además cada figura contra el esquema de Plotly.
 
-**360 de 361 verificaciones superadas** · 0 fallidas · 1 pendientes.
+**369 de 370 verificaciones superadas** · 0 fallidas · 1 pendientes.
 
 | Grupo | Verificaciones | Superadas | Fallidas | Pendientes |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Ejecute `python scripts/auditoria.py` tras instalar `requirements.txt` para repe
 | Identidades | 47 | 47 | 0 | 0 |
 | Departamental | 8 | 8 | 0 | 0 |
 | Simulador | 19 | 19 | 0 | 0 |
-| Asistente | 9 | 9 | 0 | 0 |
+| Asistente | 18 | 18 | 0 | 0 |
 | Mapa | 22 | 21 | 0 | 1 |
 | Diseño | 8 | 8 | 0 | 0 |
 | Páginas | 8 | 8 | 0 | 0 |
@@ -257,14 +257,23 @@ Ejecute `python scripts/auditoria.py` tras instalar `requirements.txt` para repe
 | Simulador | La respuesta permanente nunca sobrepasa el efecto de largo plazo |  |  | Superada |
 | Simulador | La respuesta transitoria decae monótonamente |  |  | Superada |
 | Simulador | Parámetros extremos se acotan (sin explosión) | 21 | ≤ 21 periodos | Superada |
+| Asistente | Fichas de datos generadas desde los CSV | 91 | ≥ 80 | Superada |
+| Asistente | Ficha Tabla 4 · Nariño 2023 copia LU4 de la tabla | 24,70 % | 24,70 % | Superada |
 | Asistente | Responde «¿Qué es la LUA 1?» | LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabaj… | contiene «tasa de desocupación» | Superada |
-| Asistente | Responde «¿Cuánto es la latencia en la zona rural de Nariño?» | En los centros poblados y el rural disperso de Nariño la desocupación promedia 3,3 % —meno… | contiene «86,6» | Superada |
+| Asistente | Responde «¿Cuánto es la latencia en la zona rural de Nariño?» | Centros poblados y rural disperso · Nariño — latencia: 86,6 %. [1] Ficha completa: Indicad… | contiene «86,6» | Superada |
 | Asistente | Responde «¿Por qué la brecha cambia de signo entre LU1 y LU4?» | La brecha departamental cambia de signo entre ambos indicadores desde 2022, y ese cambio n… | contiene «cambia de signo» | Superada |
-| Asistente | Responde «¿Qué explica la descomposición de Oaxaca-Blinder?» | La descomposición de Oaxaca-Blinder matiza esa lectura. [2] La descomposición de Oaxaca-Bl… | contiene «38,3» | Superada |
+| Asistente | Responde «¿Qué explica la descomposición de Oaxaca-Blinder?» | La descomposición de Oaxaca-Blinder matiza esa lectura. [2] Se adopta como referencia el m… | contiene «38,3» | Superada |
 | Asistente | Responde «¿Cómo funciona el simulador?» | El simulador no reestima modelos. Parte de las contribuciones explicadas por variable de l… | contiene «no reestima» | Superada |
 | Asistente | Responde «¿Quiénes integran el equipo y qué rol tiene cada uno?» | Equipo y roles: el equipo investigador lo integran Geovanny Andrés Betancourt Andrade, aná… | contiene «Betancourt» | Superada |
+| Asistente | Responde «¿Cuánto fue LU4 en Nariño en 2023?» | Nariño 2023 — LU4, subutilización compuesta: 24,70 %. [1] Ficha completa: Nariño, 2023 (Ta… | contiene «24,70» | Superada |
+| Asistente | Responde «What was LU4 in Nariño in 2025?» | Nariño 2025 — LU4, composite underutilization: 23.43 %. [1] Full record: Nariño, 2025 (Tab… | contiene «23.43» | Superada |
+| Asistente | Responde «¿Cuál es el LU4 de Antioquia?» | Antioquia 2022 — LU4, subutilización compuesta: 19,2 %. [1] Ficha completa: Antioquia, 202… | contiene «19,2» | Superada |
+| Asistente | Pregunta de seguimiento «¿Y en Colombia?» tras LU4 de Nariño 2025 | Colombia 2025 — LU4, subutilización compuesta: 19,15 %. [1] Ficha completa: Colombia, 2025… | contiene «19,15» | Superada |
 | Asistente | Rechaza pregunta fuera del artículo: «¿Cuál es la capital de Francia?» | rechazada | rechazada | Superada |
 | Asistente | Rechaza pregunta fuera del artículo: «¿Quién ganó el mundial de fútbol?» | rechazada | rechazada | Superada |
+| Asistente | Rechaza pregunta fuera del artículo: «What is the population of Japan?» | rechazada | rechazada | Superada |
+| Asistente | Exactitud en el conjunto de ajuste (40 preguntas) | 39/40 | ≥ 90% | Superada |
+| Asistente | Exactitud en el conjunto de control (17 preguntas) | 17/17 | ≥ 85% | Superada |
 | Asistente | Sin clave de API funciona en modo extractivo |  |  | Superada |
 | Mapa | Geometría en formato «códigos DANE (gist, MGN)»: 33 departamentos identificados | 33 | 33 | Superada |
 | Mapa | Geometría en formato «códigos ISO 3166-2 (geoBoundaries)»: 33 departamentos identificados | 33 | 33 | Superada |

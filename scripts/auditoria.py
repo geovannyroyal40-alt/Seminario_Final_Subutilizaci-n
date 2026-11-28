@@ -9,7 +9,8 @@ Verifica, sin intervención manual:
   3. Identidades  jerarquía LU1 ≤ LU2, LU3 ≤ LU4; composición que suma 100; partición de Oaxaca-Blinder.
   4. Departamental Nariño 2022 en el mapa frente a la Tabla 4.
   5. Simulador    cotas, monotonicidad, inversión acotada y propiedades de la trayectoria impulso-respuesta.
-  6. Asistente    respuestas con los términos esperados y rechazo de preguntas fuera del artículo.
+  6. Asistente    fichas de datos, respuestas esperadas, seguimiento, rechazo fuera del artículo y exactitud en
+                  los conjuntos de evaluación (scripts/evaluar_asistente.py).
   7. Mapa         lectura de cuatro formatos de geometría, 33 departamentos, modos de comparación, puestos y colores.
   8. Diseño       contraste de color WCAG 2.1 (texto ≥ 4,5:1).
   9. Páginas      ejecución completa de las ocho páginas con un Streamlit simulado (detecta errores de código).
@@ -174,18 +175,32 @@ te = simulador.trayectoria(-1.0, 1e9, 1e9, "permanente")
 chk("Simulador", "Parámetros extremos se acotan (sin explosión)", len(te) <= 21 and te["respuesta_pp"].abs().max() <= 1.0, len(te), "≤ 21 periodos")
 
 # 6. Asistente -------------------------------------------------------------------------------------
-idx = asistente.Indice(corpus + asistente.NOTAS_APP)
+fichas = asistente.construir_fichas(ind, zs, dis, ob, val, dep)
+idx = asistente.Indice(corpus + asistente.NOTAS_APP + fichas)
+chk("Asistente", "Fichas de datos generadas desde los CSV", len(fichas) >= 80, len(fichas), "≥ 80")
+f23 = next(f for f in fichas if f["sub"] == "Tabla 4 · Nariño 2023" and f["lang"] == "es")
+chk("Asistente", "Ficha Tabla 4 · Nariño 2023 copia LU4 de la tabla", f23["valores"]["LU4"] == datos.fmt(datos.valor(ind, "Nariño", 2023, "LU4"), 2, " %"),
+    f23["valores"]["LU4"], datos.fmt(datos.valor(ind, "Nariño", 2023, "LU4"), 2, " %"))
 CASOS = [("¿Qué es la LUA 1?", "tasa de desocupación"), ("¿Cuánto es la latencia en la zona rural de Nariño?", "86,6"),
          ("¿Por qué la brecha cambia de signo entre LU1 y LU4?", "cambia de signo"),
          ("¿Qué explica la descomposición de Oaxaca-Blinder?", "38,3"), ("¿Cómo funciona el simulador?", "no reestima"),
-         ("¿Quiénes integran el equipo y qué rol tiene cada uno?", "Betancourt")]
+         ("¿Quiénes integran el equipo y qué rol tiene cada uno?", "Betancourt"), ("¿Cuánto fue LU4 en Nariño en 2023?", "24,70"),
+         ("What was LU4 in Nariño in 2025?", "23.43"), ("¿Cuál es el LU4 de Antioquia?", "19,2")]
 for preg, esperado in CASOS:
-    hits, q = idx.buscar(preg, 6, "es")
-    resp = asistente.respuesta_extractiva(hits, q) if hits and idx.pertinente(q, hits) else ""
+    r = asistente.consultar(idx, preg)
+    resp = asistente.respuesta_extractiva(r["hits"], r["q"], ent=r["ent"], idioma=r["idioma"]) if r["hits"] else ""
     chk("Asistente", f"Responde «{preg}»", esperado in resp, resp[:90] + "…", f"contiene «{esperado}»")
-for preg in ("¿Cuál es la capital de Francia?", "¿Quién ganó el mundial de fútbol?"):
-    hits, q = idx.buscar(preg, 6, "es")
-    chk("Asistente", f"Rechaza pregunta fuera del artículo: «{preg}»", not (hits and idx.pertinente(q, hits)), "rechazada" if not (hits and idx.pertinente(q, hits)) else "respondida", "rechazada")
+r = asistente.consultar(idx, "¿Y en Colombia?", ["¿Cuánto fue LU4 en Nariño en 2025?"])
+resp = asistente.respuesta_extractiva(r["hits"], r["q"], ent=r["ent"], idioma=r["idioma"]) if r["hits"] else ""
+chk("Asistente", "Pregunta de seguimiento «¿Y en Colombia?» tras LU4 de Nariño 2025", "19,15" in resp, resp[:90] + "…", "contiene «19,15»")
+for preg in ("¿Cuál es la capital de Francia?", "¿Quién ganó el mundial de fútbol?", "What is the population of Japan?"):
+    r = asistente.consultar(idx, preg)
+    chk("Asistente", f"Rechaza pregunta fuera del artículo: «{preg}»", not r["hits"], "rechazada" if not r["hits"] else "respondida", "rechazada")
+from scripts import evaluar_asistente  # noqa: E402
+for nombre, ruta, minimo in (("ajuste", evaluar_asistente.CASOS, 0.9), ("control", evaluar_asistente.CONTROL, 0.85)):
+    ev = evaluar_asistente.evaluar(idx, ruta=ruta)
+    chk("Asistente", f"Exactitud en el conjunto de {nombre} ({ev['n']} preguntas)", ev["exactitud"] >= minimo,
+        f"{ev['aciertos']}/{ev['n']}", f"≥ {minimo:.0%}")
 chk("Asistente", "Sin clave de API funciona en modo extractivo", asistente.clave_api(None) is None or bool(os.environ.get("ANTHROPIC_API_KEY")))
 
 # 7. Mapa ------------------------------------------------------------------------------------------

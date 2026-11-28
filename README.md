@@ -24,7 +24,7 @@ Navegación en cuatro bloques, en el orden argumentativo del artículo:
 | | II · Estructura y explicación | Enfoques 2 y 3: disimilitud, Oaxaca-Blinder, robustez y confrontación de los tres enfoques |
 | Herramientas | Mapa territorial | Mapa de calor de los 33 departamentos (nivel, diferencia frente a Nariño o frente al total nacional), mini-mapas LU1–LU4, matriz de calor y ranking |
 | | Econometría planeativa | Elasticidades de cierre derivadas de la Tabla 7, escenarios acotados y trayectoria impulso-respuesta |
-| | Asistente investigativo | Chat con recuperación BM25 sobre el artículo; LLM opcional con `st.secrets`; respaldo extractivo |
+| | Asistente investigativo | Chat bilingüe con recuperación BM25 sobre el artículo y fichas de datos, preguntas de seguimiento, LLM opcional en flujo con `st.secrets` y respaldo extractivo |
 | Referencia | Metodología y trazabilidad | Ficha técnica, glosario, limitaciones, origen de cada dato y resultado de la auditoría |
 
 **Principios.** La app no reestima modelos ni usa datos sintéticos. Las cifras de los textos de lectura se calculan desde
@@ -34,6 +34,31 @@ artículo —vida media del ajuste y traspaso de la inversión en el simulador�
 **Diseño.** Fondo arena, tarjetas marfil con sombra suave, barra lateral azul noche y acentos terracota (Nariño) frente a
 azul (Colombia); títulos en Fraunces y texto en Inter. Tablas en estilo APA, figuras y tablas numeradas por página
 (I.1, II.1…) con su correspondencia en el artículo. Los contrastes de color cumplen WCAG AA (verificado en la auditoría).
+
+## Asistente investigativo
+
+El asistente responde preguntas sobre el artículo en español o en inglés y cita cada fuente con [n]. Combina cinco piezas:
+
+1. **Corpus.** Los pasajes del artículo en los dos idiomas, las notas de la app y **fichas de datos** generadas desde los
+   CSV de `data/`: una por territorio y año (Tabla 4), por zona y sexo (Tabla 6), por población en la disimilitud, por
+   modelo de Oaxaca-Blinder (Tabla 7), por fila de la validación con el DANE y por departamento, más un ranking
+   departamental. Las preguntas por una cifra concreta se responden con el valor exacto.
+2. **Idioma automático.** Detecta si la pregunta está en español o en inglés y busca primero en ese idioma.
+3. **Seguimiento.** «¿Y en Colombia?» o «¿y en 2024?» se completan con la consulta anterior; si el seguimiento nombra
+   algo ajeno al artículo («¿y en Francia?»), se rechaza.
+4. **Recuperación.** BM25 con raíces Snowball por idioma, sinónimos bilingües y reordenamiento por año, territorio, grupo
+   e indicador; las preguntas ajenas al artículo se rechazan por cobertura.
+5. **Respuesta.** Con `ANTHROPIC_API_KEY`, un LLM redacta en flujo citando solo los pasajes; sin clave, la respuesta es
+   extractiva.
+
+Evaluación (`python scripts/evaluar_asistente.py --guardar`), en modo extractivo:
+
+| Conjunto | Versión anterior | Versión actual |
+|---|---|---|
+| Ajuste (40 preguntas, ocho tipos) | 21 de 40 | 39 de 40 |
+| Control, redactado aparte (17 preguntas) | 10 de 17 | 17 de 17 |
+
+La auditoría exige al menos 90 % en el conjunto de ajuste y 85 % en el de control.
 
 ## Auditoría
 
@@ -71,7 +96,7 @@ la geometría de Colombia, que se agrega con `scripts/descargar_geo.py`.
 │   ├── graficos.py                 # gráficos Plotly
 │   ├── mapas.py · geodatos.py      # geometría local y coropleta sin token
 │   ├── simulador.py                # econometría planeativa (sin estimación en vivo)
-│   └── asistente.py                # BM25, respuesta extractiva y LLM opcional
+│   └── asistente.py                # BM25 con fichas de datos, idioma, seguimiento, respuesta extractiva y LLM opcional
 ├── data/
 │   ├── articulo/                   # Tablas 4–7, validación DANE, disimilitud y corpus del artículo
 │   ├── departamental/              # indicadores por departamento (cálculo complementario)
@@ -79,6 +104,7 @@ la geometría de Colombia, que se agrega con `scripts/descargar_geo.py`.
 │   └── geo/                        # geometría de Colombia (se agrega con el script)
 └── scripts/
     ├── auditoria.py                # auditoría automática
+    ├── evaluar_asistente.py        # exactitud del asistente en preguntas de control
     ├── descargar_geo.py            # obtiene o convierte la geometría departamental
     ├── colab_geih_completo.py      # pipeline auditado GEIH 2022–2025 (Colab)
     └── indicadores_departamentales_colab.py   # extiende el mapa a 2022–2025

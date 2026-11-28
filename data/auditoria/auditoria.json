@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-28 10:45",
+ "fecha": "2026-11-28 15:04",
  "verificaciones": [
   {
    "grupo": "Datos",
@@ -1875,6 +1875,22 @@
   },
   {
    "grupo": "Asistente",
+   "verificacion": "Fichas de datos generadas desde los CSV",
+   "obtenido": "91",
+   "esperado": "≥ 80",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Ficha Tabla 4 · Nariño 2023 copia LU4 de la tabla",
+   "obtenido": "24,70 %",
+   "esperado": "24,70 %",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
    "verificacion": "Responde «¿Qué es la LUA 1?»",
    "obtenido": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabaj…",
    "esperado": "contiene «tasa de desocupación»",
@@ -1884,7 +1900,7 @@
   {
    "grupo": "Asistente",
    "verificacion": "Responde «¿Cuánto es la latencia en la zona rural de Nariño?»",
-   "obtenido": "En los centros poblados y el rural disperso de Nariño la desocupación promedia 3,3 % —meno…",
+   "obtenido": "Centros poblados y rural disperso · Nariño — latencia: 86,6 %. [1] Ficha completa: Indicad…",
    "esperado": "contiene «86,6»",
    "ok": true,
    "estado": "Superada"
@@ -1900,7 +1916,7 @@
   {
    "grupo": "Asistente",
    "verificacion": "Responde «¿Qué explica la descomposición de Oaxaca-Blinder?»",
-   "obtenido": "La descomposición de Oaxaca-Blinder matiza esa lectura. [2] La descomposición de Oaxaca-Bl…",
+   "obtenido": "La descomposición de Oaxaca-Blinder matiza esa lectura. [2] Se adopta como referencia el m…",
    "esperado": "contiene «38,3»",
    "ok": true,
    "estado": "Superada"
@@ -1923,6 +1939,38 @@
   },
   {
    "grupo": "Asistente",
+   "verificacion": "Responde «¿Cuánto fue LU4 en Nariño en 2023?»",
+   "obtenido": "Nariño 2023 — LU4, subutilización compuesta: 24,70 %. [1] Ficha completa: Nariño, 2023 (Ta…",
+   "esperado": "contiene «24,70»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «What was LU4 in Nariño in 2025?»",
+   "obtenido": "Nariño 2025 — LU4, composite underutilization: 23.43 %. [1] Full record: Nariño, 2025 (Tab…",
+   "esperado": "contiene «23.43»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Responde «¿Cuál es el LU4 de Antioquia?»",
+   "obtenido": "Antioquia 2022 — LU4, subutilización compuesta: 19,2 %. [1] Ficha completa: Antioquia, 202…",
+   "esperado": "contiene «19,2»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Pregunta de seguimiento «¿Y en Colombia?» tras LU4 de Nariño 2025",
+   "obtenido": "Colombia 2025 — LU4, subutilización compuesta: 19,15 %. [1] Ficha completa: Colombia, 2025…",
+   "esperado": "contiene «19,15»",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
    "verificacion": "Rechaza pregunta fuera del artículo: «¿Cuál es la capital de Francia?»",
    "obtenido": "rechazada",
    "esperado": "rechazada",
@@ -1934,6 +1982,30 @@
    "verificacion": "Rechaza pregunta fuera del artículo: «¿Quién ganó el mundial de fútbol?»",
    "obtenido": "rechazada",
    "esperado": "rechazada",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Rechaza pregunta fuera del artículo: «What is the population of Japan?»",
+   "obtenido": "rechazada",
+   "esperado": "rechazada",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Exactitud en el conjunto de ajuste (40 preguntas)",
+   "obtenido": "39/40",
+   "esperado": "≥ 90%",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Exactitud en el conjunto de control (17 preguntas)",
+   "obtenido": "17/17",
+   "esperado": "≥ 85%",
    "ok": true,
    "estado": "Superada"
   },

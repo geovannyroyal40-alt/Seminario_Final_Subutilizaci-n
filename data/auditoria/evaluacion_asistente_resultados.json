@@ -1,0 +1,544 @@
+{
+ "linea_base": {
+  "ajuste": "21 de 40",
+  "control": "10 de 17"
+ },
+ "ajuste": {
+  "n": 40,
+  "aciertos": 39,
+  "exactitud": 0.975,
+  "recuperacion_k": 0.9705882352941176,
+  "mrr": 0.9117647058823529,
+  "por_tipo": {
+   "concepto": {
+    "n": 4,
+    "ok": 4
+   },
+   "articulo": {
+    "n": 7,
+    "ok": 6
+   },
+   "dato": {
+    "n": 9,
+    "ok": 9
+   },
+   "departamento": {
+    "n": 3,
+    "ok": 3
+   },
+   "ingles": {
+    "n": 4,
+    "ok": 4
+   },
+   "seguimiento": {
+    "n": 5,
+    "ok": 5
+   },
+   "app": {
+    "n": 2,
+    "ok": 2
+   },
+   "fuera": {
+    "n": 6,
+    "ok": 6
+   }
+  },
+  "filas": [
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué es la LUA 1?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabajo. LU2 suma el subempleo por insuficiencia de horas. LU3 suma la fuerza de trabajo potencial. LU4 es la medida compuesta que suma ambos. La latencia e"
+   },
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué es la latencia?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabajo. LU2 suma el subempleo por insuficiencia de horas. LU3 suma la fuerza de trabajo potencial. LU4 es la medida compuesta que suma ambos. La latencia e"
+   },
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué mide el índice de disimilitud?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "El índice de disimilitud de Duncan y Duncan (1955) resume en un valor entre cero y uno la diferencia de composición entre Nariño y el país en una variable. Se interpreta como la proporción de la población de Nariño que tendría que cambiar d"
+   },
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué es la fuerza de trabajo potencial y en qué indicador entra?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Los desocupados (D) no trabajaron, buscaron empleo y están disponibles. Los subocupados por insuficiencia de horas (SIH) trabajaron menos de un umbral, desean trabajar más y están disponibles. La fuerza de trabajo potencial (FTP) agrupa a q"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Por qué la brecha cambia de signo entre LU1 y LU4?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "La brecha departamental cambia de signo entre ambos indicadores desde 2022, y ese cambio no depende de la definición adoptada para la fuerza de trabajo potencial. [1] La diferencia en latencia produce el resultado que sintetiza el argumento"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué explica la descomposición de Oaxaca-Blinder?",
+    "ok": true,
+    "rango": 4,
+    "consulta": "",
+    "respuesta": "La descomposición de Oaxaca-Blinder matiza esa lectura. [2] Se adopta como referencia el modelo estimado sobre la muestra conjunta con un indicador de grupo (Jann, 2008; Neumark, 1988), y como contraste la especificación lineal de probabili"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuáles son las limitaciones del estudio?",
+    "ok": false,
+    "rango": null,
+    "consulta": "",
+    "respuesta": "La revisión permite identificar tres enfoques para estudiar una brecha territorial de subutilización. [1] Su limitación es que cuenta personas y no horas (Houston y Lindsay, 2025) y que no informa sobre quiénes integran la población subutil"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué porcentaje de la subutilización de Nariño no refleja la desocupación?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Entre 2022 y 2025, entre el 73 % y el 78 % de la subutilización de Nariño no se refleja en la tasa de desocupación, frente a un rango de 53 % a 56 % en el país. [1] La proporción de la subutilización que la tasa de desocupación no refleja e"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Con qué se validó LU1?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2024 — LU1, tasa de desocupación: 6,50 %. [1] Ficha completa: Validación externa, Nariño 2024: LU1 del artículo 6,50 % frente a 6,50 % publicado por el DANE. [1]"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuál es la disimilitud en rama de actividad entre los ocupados?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Índice de disimilitud Nariño–Colombia entre ocupados, 2021–2025: sexo 0,03; edad 0,06; escolaridad 0,21; rama de actividad 0,28; informalidad (pensión) 0,26; posición ocupacional 0,23. [1]"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué variable explica más la brecha de subocupación por horas?",
+    "ok": true,
+    "rango": 2,
+    "consulta": "",
+    "respuesta": "El resultado central del tercer enfoque es que la mayor parte de la brecha no se explica por la composición: el 61,7 % de la diferencia en la probabilidad de subutilización y el 72,2 % de la diferencia en la probabilidad de subocupación cor"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuánto fue LU4 en Nariño en 2023?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2023 — LU4, subutilización compuesta: 24,70 %. [1] Ficha completa: Nariño, 2023 (Tabla 4 del artículo): tasa global de participación (TGP) 76,43 %; tasa de ocupación (TO) 71,05 %; LU1, tasa de desocupación 7,05 %; LU2, desocupación m"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál fue la tasa de desocupación de Colombia en 2021?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Colombia 2021 — LU1, tasa de desocupación: 13,76 %. [1] Ficha completa: Colombia, 2021 (Tabla 4 del artículo): tasa global de participación (TGP) 64,78 %; tasa de ocupación (TO) 55,86 %; LU1, tasa de desocupación 13,76 %; LU2, desocupación "
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál fue la latencia de Nariño en 2024?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2024 — latencia: 77,63 %. [1] Ficha completa: Nariño, 2024 (Tabla 4 del artículo): tasa global de participación (TGP) 75,70 %; tasa de ocupación (TO) 70,78 %; LU1, tasa de desocupación 6,50 %; LU2, desocupación más subempleo por hora"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál fue LU2 de Colombia en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Colombia 2025 — LU2, desocupación más subempleo por horas: 14,41 %. [1] Ficha completa: Colombia, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 64,30 %; tasa de ocupación (TO) 58,58 %; LU1, tasa de desocupación 8,89 %; LU2"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es la tasa global de participación de Nariño en 2022?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2022 — tasa global de participación (TGP): 74,84 %. [1] Ficha completa: Nariño, 2022 (Tabla 4 del artículo): tasa global de participación (TGP) 74,84 %; tasa de ocupación (TO) 70,24 %; LU1, tasa de desocupación 6,14 %; LU2, desocupac"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es el LU4 de las mujeres en Nariño?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Mujeres · Nariño — LU4, subutilización compuesta: 32,5 %. [1] Ficha completa: Indicadores de las mujeres en Nariño, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 66,0 %; tasa de ocupación (TO) 60,0 %; LU1, tasa de d"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuánto es la latencia en la zona rural de Nariño?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Centros poblados y rural disperso · Nariño — latencia: 86,6 %. [1] Ficha completa: Indicadores de los centros poblados y el rural disperso (zona rural) en Nariño, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 78,4 %"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es la desocupación de los hombres en Colombia según el artículo?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Hombres · Colombia — LU1, tasa de desocupación: 8,1 %. [1] Ficha completa: Indicadores de los hombres en Colombia, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 76,6 %; tasa de ocupación (TO) 70,4 %; LU1, tasa de de"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Qué tan parecida es la tasa de desocupación del artículo a la del DANE en Nariño 2023?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2023 — LU1, tasa de desocupación: 7,05 %. [1] Ficha completa: Validación externa, Nariño 2023: LU1 del artículo 7,05 % frente a 6,90 % publicado por el DANE. [1]"
+   },
+   {
+    "tipo": "departamento",
+    "pregunta": "¿Cuál es el LU4 de Antioquia?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Antioquia 2022 — LU4, subutilización compuesta: 19,2 %. [1] Ficha completa: Antioquia, 2022 (cálculo complementario del mapa con la GEIH, mismo protocolo del artículo): tasa global de participación (TGP) 63,0 %; tasa de ocupación (TO) 56,8 "
+   },
+   {
+    "tipo": "departamento",
+    "pregunta": "¿Qué departamento tiene la mayor subutilización LU4?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Ranking departamental de LU4, subutilización compuesta en 2022 (departamentos con publicación anual del DANE, cálculo complementario): valores más altos, Tolima 31,4 %, Cesar 29,7 %, Cauca 29,0 %, Córdoba 28,0 %, Boyacá 27,2 %; más bajos, H"
+   },
+   {
+    "tipo": "departamento",
+    "pregunta": "¿Cuál es la latencia del Cauca en 2022?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Cauca 2022 — latencia: 70,7 %. [1] Ficha completa: Cauca, 2022 (cálculo complementario del mapa con la GEIH, mismo protocolo del artículo): tasa global de participación (TGP) 63,8 %; tasa de ocupación (TO) 57,8 %; LU1, tasa de desocupación "
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "What is latency?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "LU1 is the unemployment rate: unemployed over the labor force. LU2 adds time-related underemployment. LU3 adds the potential labor force. LU4 is the composite measure that adds both. Latency is the share of the underutilized population that"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "Why does the gap change sign between LU1 and LU4?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "The departmental gap changes sign between both indicators from 2022 onward, and that change does not depend on the definition adopted for the potential labor force. [1] The difference in latency produces the result that summarizes the argum"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "What was LU4 in Nariño in 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2025 — LU4, composite underutilization: 23.43 %. [1] Full record: Nariño, 2025 (Table 4 of the article): labor force participation rate (TGP) 74.09 %; employment rate (TO) 69.62 %; LU1, unemployment rate 6.03 %; LU2, unemployment plu"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "How much of the gap is explained by observable characteristics?",
+    "ok": true,
+    "rango": 4,
+    "consulta": "",
+    "respuesta": "The counterfactual decomposition of Oaxaca (1973) and Blinder (1973) formalizes that distinction: it splits the difference in means into a component explained by differences in observable characteristics and a component attributed to differ"
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿Y en Colombia?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿Y en Colombia? cuanto fue lu4 en en 2025?",
+    "respuesta": "Colombia 2025 — LU4, subutilización compuesta: 19,15 %. [1] Ficha completa: Colombia, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 64,30 %; tasa de ocupación (TO) 58,58 %; LU1, tasa de desocupación 8,89 %; LU2, desocupaci"
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿y en 2024?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿y en 2024? cual fue la latencia de narino en ?",
+    "respuesta": "Nariño 2024 — latencia: 77,63 %. [1] Ficha completa: Nariño, 2024 (Tabla 4 del artículo): tasa global de participación (TGP) 75,70 %; tasa de ocupación (TO) 70,78 %; LU1, tasa de desocupación 6,50 %; LU2, desocupación más subempleo por hora"
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿Y de los hombres?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿Y de los hombres? cual es el lu4 de las en narino?",
+    "respuesta": "Hombres · Nariño — LU4, subutilización compuesta: 18,3 %. [1] Ficha completa: Indicadores de los hombres en Nariño, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 85,3 %; tasa de ocupación (TO) 81,8 %; LU1, tasa de d"
+   },
+   {
+    "tipo": "app",
+    "pregunta": "¿Cómo funciona el simulador?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "El simulador no reestima modelos. Parte de las contribuciones explicadas por variable de la descomposición de Oaxaca-Blinder (Tabla 7). Si se cierra una fracción s de la brecha de composición de una variable, el cambio de largo plazo en la "
+   },
+   {
+    "tipo": "app",
+    "pregunta": "¿Quiénes integran el equipo y qué rol tiene cada uno?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Equipo y roles: el equipo investigador lo integran Geovanny Andrés Betancourt Andrade, análisis de datos y modelamiento econométrico; Cristian Santiago Benítez Villota, revisión de literatura, marco conceptual y contextualización socioeconó"
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Cuál es la capital de Francia?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Quién ganó el mundial de fútbol?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Cuál es la receta del ceviche?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "What is the population of Japan?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿Y en Colombia?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿Y en Colombia? y en 2024? cual fue la latencia de en ?",
+    "respuesta": "Colombia 2024 — latencia: 53,72 %. [1] Ficha completa: Colombia, 2024 (Tabla 4 del artículo): tasa global de participación (TGP) 63,91 %; tasa de ocupación (TO) 57,42 %; LU1, tasa de desocupación 10,16 %; LU2, desocupación más subempleo por"
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "What is latency?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "LU1 is the unemployment rate: unemployed over the labor force. LU2 adds time-related underemployment. LU3 adds the potential labor force. LU4 is the composite measure that adds both. Latency is the share of the underutilized population that"
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Cuál es la capital de Francia?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Y en Francia?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   }
+  ]
+ },
+ "control": {
+  "n": 17,
+  "aciertos": 17,
+  "exactitud": 1.0,
+  "recuperacion_k": 1.0,
+  "mrr": 1.0,
+  "por_tipo": {
+   "concepto": {
+    "n": 2,
+    "ok": 2
+   },
+   "articulo": {
+    "n": 3,
+    "ok": 3
+   },
+   "dato": {
+    "n": 4,
+    "ok": 4
+   },
+   "departamento": {
+    "n": 2,
+    "ok": 2
+   },
+   "ingles": {
+    "n": 2,
+    "ok": 2
+   },
+   "seguimiento": {
+    "n": 2,
+    "ok": 2
+   },
+   "fuera": {
+    "n": 2,
+    "ok": 2
+   }
+  },
+  "filas": [
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué es LU2?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabajo. LU2 suma el subempleo por insuficiencia de horas. LU3 suma la fuerza de trabajo potencial. LU4 es la medida compuesta que suma ambos. La latencia e"
+   },
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué es la fuerza de trabajo ampliada?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Los desocupados (D) no trabajaron, buscaron empleo y están disponibles. Los subocupados por insuficiencia de horas (SIH) trabajaron menos de un umbral, desean trabajar más y están disponibles. La fuerza de trabajo potencial (FTP) agrupa a q"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuál es la fuente de los datos del estudio?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Documentar esa restricción y acotar la fuerza de trabajo potencial por intervalo permite que otros estudios departamentales con la misma fuente reporten el rango de incertidumbre asociado. [1] La fuente son los microdatos anonimizados de la"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué componente invierte el signo de la brecha?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "El componente que invierte el signo es el subempleo por horas y no la fuerza de trabajo potencial, cuya participación en la población subutilizada es similar en ambos territorios. [1] La diferencia en latencia produce el resultado que sinte"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué pasa con la latencia rural frente a la cabecera?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Centros poblados y rural disperso · Nariño — latencia: 86,6 %. [1] Ficha completa: Indicadores de los centros poblados y el rural disperso (zona rural) en Nariño, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 78,4 %"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuánto fue la tasa de ocupación de Colombia en 2023?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Colombia 2023 — tasa de ocupación (TO): 57,62 %. [1] Ficha completa: Colombia, 2023 (Tabla 4 del artículo): tasa global de participación (TGP) 64,14 %; tasa de ocupación (TO) 57,62 %; LU1, tasa de desocupación 10,16 %; LU2, desocupación más"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál fue LU3 en Nariño en 2021?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2021 — LU3, desocupación más fuerza de trabajo potencial: 16,50 %. [1] Ficha completa: Nariño, 2021 (Tabla 4 del artículo): tasa global de participación (TGP) 69,92 %; tasa de ocupación (TO) 64,17 %; LU1, tasa de desocupación 8,22 %;"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es la tasa de participación de las mujeres en Colombia?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Mujeres · Colombia — tasa global de participación (TGP): 52,4 %. [1] Ficha completa: Indicadores de las mujeres en Colombia, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 52,4 %; tasa de ocupación (TO) 45,7 %; LU1, "
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es la disimilitud por escolaridad entre los subutilizados?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Índice de disimilitud Nariño–Colombia entre subutilizados (total), 2022–2025: sexo 0,03; edad 0,02; escolaridad 0,14. [1]"
+   },
+   {
+    "tipo": "departamento",
+    "pregunta": "¿Cuál es la tasa de desocupación del Tolima?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Tolima 2022 — LU1, tasa de desocupación: 16,1 %. [1] Ficha completa: Tolima, 2022 (cálculo complementario del mapa con la GEIH, mismo protocolo del artículo): tasa global de participación (TGP) 58,0 %; tasa de ocupación (TO) 48,7 %; LU1, ta"
+   },
+   {
+    "tipo": "departamento",
+    "pregunta": "¿Qué puesto ocupa Nariño en el ranking departamental de latencia?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Ranking departamental de latencia en 2022 (departamentos con publicación anual del DANE, cálculo complementario): valores más altos, Nariño 77,5 %, Cauca 70,7 %, Atlántico 64,1 %, Boyacá 63,8 %, Bolívar 63,5 %; más bajos, Huila 36,9 %, Meta"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "What was the unemployment rate in Colombia in 2022?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Colombia 2022 — LU1, unemployment rate: 11.21 %. [1] Full record: Colombia, 2022 (Table 4 of the article): labor force participation rate (TGP) 63.63 %; employment rate (TO) 56.50 %; LU1, unemployment rate 11.21 %; LU2, unemployment plus ti"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "What is the dissimilarity index?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "The Duncan and Duncan (1955) dissimilarity index summarizes, between zero and one, the difference in composition between Nariño and the country for one variable. It is read as the share of Nariño's population that would have to change categ"
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿y en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿y en 2025? cual fue lu1 en colombia en ?",
+    "respuesta": "Colombia 2025 — LU1, tasa de desocupación: 8,89 %. [1] Ficha completa: Colombia, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 64,30 %; tasa de ocupación (TO) 58,58 %; LU1, tasa de desocupación 8,89 %; LU2, desocupación má"
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿Y en la zona rural?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿Y en la zona rural? cual es la latencia de la en narino?",
+    "respuesta": "Centros poblados y rural disperso · Nariño — latencia: 86,6 %. [1] Ficha completa: Indicadores de los centros poblados y el rural disperso (zona rural) en Nariño, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 78,4 %"
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Cuál es el precio del dólar hoy?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Quién es el presidente de Colombia?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,315 @@
+[
+ {
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la LUA 1?",
+  "esperado": [
+   "tasa de desocupación"
+  ]
+ },
+ {
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la latencia?",
+  "esperado": [
+   "no capta",
+   "no registra",
+   "no refleja"
+  ]
+ },
+ {
+  "tipo": "concepto",
+  "pregunta": "¿Qué mide el índice de disimilitud?",
+  "esperado": [
+   "cambiar de categoría"
+  ]
+ },
+ {
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la fuerza de trabajo potencial y en qué indicador entra?",
+  "esperado": [
+   "LU3"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Por qué la brecha cambia de signo entre LU1 y LU4?",
+  "esperado": [
+   "cambia de signo"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Qué explica la descomposición de Oaxaca-Blinder?",
+  "esperado": [
+   "38,3",
+   "61,7"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Cuáles son las limitaciones del estudio?",
+  "esperado": [
+   "limitaciones",
+   "precisión"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Qué porcentaje de la subutilización de Nariño no refleja la desocupación?",
+  "esperado": [
+   "73 %",
+   "78 %",
+   "67 %"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Con qué se validó LU1?",
+  "esperado": [
+   "DANE"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Cuál es la disimilitud en rama de actividad entre los ocupados?",
+  "esperado": [
+   "0,28"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Qué variable explica más la brecha de subocupación por horas?",
+  "esperado": [
+   "informalidad"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuánto fue LU4 en Nariño en 2023?",
+  "esperado": [
+   "24,70",
+   "24,7 "
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál fue la tasa de desocupación de Colombia en 2021?",
+  "esperado": [
+   "13,76",
+   "13,8"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál fue la latencia de Nariño en 2024?",
+  "esperado": [
+   "77,63",
+   "77,6"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál fue LU2 de Colombia en 2025?",
+  "esperado": [
+   "14,41",
+   "14,4"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál es la tasa global de participación de Nariño en 2022?",
+  "esperado": [
+   "74,84",
+   "74,8"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál es el LU4 de las mujeres en Nariño?",
+  "esperado": [
+   "32,5"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuánto es la latencia en la zona rural de Nariño?",
+  "esperado": [
+   "86,6"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál es la desocupación de los hombres en Colombia según el artículo?",
+  "esperado": [
+   "8,1"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Qué tan parecida es la tasa de desocupación del artículo a la del DANE en Nariño 2023?",
+  "esperado": [
+   "6,90",
+   "6,9"
+  ]
+ },
+ {
+  "tipo": "departamento",
+  "pregunta": "¿Cuál es el LU4 de Antioquia?",
+  "esperado": [
+   "19,2",
+   "19,17"
+  ]
+ },
+ {
+  "tipo": "departamento",
+  "pregunta": "¿Qué departamento tiene la mayor subutilización LU4?",
+  "esperado": [
+   "Tolima",
+   "Arauca"
+  ]
+ },
+ {
+  "tipo": "departamento",
+  "pregunta": "¿Cuál es la latencia del Cauca en 2022?",
+  "esperado": [
+   "70,7"
+  ]
+ },
+ {
+  "tipo": "ingles",
+  "pregunta": "What is latency?",
+  "esperado": [
+   "unemployment rate",
+   "does not capture",
+   "does not reflect"
+  ]
+ },
+ {
+  "tipo": "ingles",
+  "pregunta": "Why does the gap change sign between LU1 and LU4?",
+  "esperado": [
+   "sign"
+  ]
+ },
+ {
+  "tipo": "ingles",
+  "pregunta": "What was LU4 in Nariño in 2025?",
+  "esperado": [
+   "23.4",
+   "23,4"
+  ]
+ },
+ {
+  "tipo": "ingles",
+  "pregunta": "How much of the gap is explained by observable characteristics?",
+  "esperado": [
+   "38.3",
+   "27.8"
+  ]
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuánto fue LU4 en Nariño en 2025?"
+  ],
+  "pregunta": "¿Y en Colombia?",
+  "esperado": [
+   "19,15",
+   "19,2"
+  ]
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuál fue la latencia de Nariño en 2022?"
+  ],
+  "pregunta": "¿y en 2024?",
+  "esperado": [
+   "77,63",
+   "77,6"
+  ]
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuál es el LU4 de las mujeres en Nariño?"
+  ],
+  "pregunta": "¿Y de los hombres?",
+  "esperado": [
+   "18,3"
+  ]
+ },
+ {
+  "tipo": "app",
+  "pregunta": "¿Cómo funciona el simulador?",
+  "esperado": [
+   "no reestima"
+  ]
+ },
+ {
+  "tipo": "app",
+  "pregunta": "¿Quiénes integran el equipo y qué rol tiene cada uno?",
+  "esperado": [
+   "Betancourt"
+  ]
+ },
+ {
+  "tipo": "fuera",
+  "pregunta": "¿Cuál es la capital de Francia?",
+  "esperado": []
+ },
+ {
+  "tipo": "fuera",
+  "pregunta": "¿Quién ganó el mundial de fútbol?",
+  "esperado": []
+ },
+ {
+  "tipo": "fuera",
+  "pregunta": "¿Cuál es la receta del ceviche?",
+  "esperado": []
+ },
+ {
+  "tipo": "fuera",
+  "pregunta": "What is the population of Japan?",
+  "esperado": []
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuál fue la latencia de Nariño en 2022?",
+   "¿y en 2024?"
+  ],
+  "pregunta": "¿Y en Colombia?",
+  "esperado": [
+   "53,72",
+   "53,7"
+  ]
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuánto fue LU4 en Nariño en 2025?",
+   "¿Y en Colombia?"
+  ],
+  "pregunta": "What is latency?",
+  "esperado": [
+   "does not capture",
+   "unemployment rate"
+  ]
+ },
+ {
+  "tipo": "fuera",
+  "historial": [
+   "What is latency?"
+  ],
+  "pregunta": "¿Cuál es la capital de Francia?",
+  "esperado": []
+ },
+ {
+  "tipo": "fuera",
+  "historial": [
+   "¿Cuánto fue LU4 en Nariño en 2025?"
+  ],
+  "pregunta": "¿Y en Francia?",
+  "esperado": []
+ }
+]
