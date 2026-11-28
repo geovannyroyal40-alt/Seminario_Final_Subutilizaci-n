@@ -22,7 +22,7 @@ Navegación en cuatro bloques, en el orden argumentativo del artículo:
 | | Equipo, hipótesis y rúbrica | Autoría y roles, hipótesis H1–H3, tres enfoques y alineación con cada criterio de la rúbrica |
 | Resultados | I · Medición y latencia | Enfoque 1: validación con el DANE, LU1–LU4, brecha y latencia, sensibilidad, composición, zona y sexo |
 | | II · Estructura y explicación | Enfoques 2 y 3: disimilitud, Oaxaca-Blinder, robustez y confrontación de los tres enfoques |
-| Herramientas | Mapa territorial | Coropleta departamental con geometría local (sin API keys), ranking y advertencias de representatividad |
+| Herramientas | Mapa territorial | Mapa de calor de los 33 departamentos (nivel, diferencia frente a Nariño o frente al total nacional), mini-mapas LU1–LU4, matriz de calor y ranking |
 | | Econometría planeativa | Elasticidades de cierre derivadas de la Tabla 7, escenarios acotados y trayectoria impulso-respuesta |
 | | Asistente investigativo | Chat con recuperación BM25 sobre el artículo; LLM opcional con `st.secrets`; respaldo extractivo |
 | Referencia | Metodología y trazabilidad | Ficha técnica, glosario, limitaciones, origen de cada dato y resultado de la auditoría |
@@ -41,8 +41,9 @@ azul (Colombia); títulos en Fraunces y texto en Inter. Tablas en estilo APA, fi
 python scripts/auditoria.py
 ```
 
-Comprueba 260 puntos en nueve grupos —datos, concordancia con el artículo, identidades contables, mapa departamental,
-simulador, asistente, mapa, contraste de color y ejecución de las ocho páginas— y escribe `AUDITORIA.md` y
+Comprueba 361 puntos en diez grupos —datos, concordancia con el artículo, identidades contables, mapa departamental,
+simulador, asistente, mapa (cuatro formatos de geometría, modos de comparación, enclaves), contraste de color, ejecución de
+las ocho páginas y calidad del código— y escribe `AUDITORIA.md` y
 `data/auditoria/auditoria.json`, que la página de Metodología muestra. La única verificación pendiente en la entrega es
 la geometría de Colombia, que se agrega con `scripts/descargar_geo.py`.
 
@@ -99,14 +100,19 @@ Use Python 3.11 o 3.12 y Streamlit 1.46 o posterior (tema de la barra lateral).
 
 ## Geometría de Colombia (mapa sin API keys)
 
-El mapa se dibuja con `plotly.graph_objects.Choropleth` sobre polígonos locales, sin Mapbox ni teselas externas.
+El mapa dibuja los polígonos de los 33 departamentos como áreas rellenas en ejes de longitud y latitud con escala 1:1: no usa
+Mapbox, teselas ni proyecciones externas, y no depende del sentido de giro del GeoJSON. San Andrés se muestra en un recuadro
+ampliado y los enclaves (Bogotá) se dibujan sobre su departamento circundante.
 
-1. **Automático:** `python scripts/descargar_geo.py` prueba fuentes públicas sin clave, valida que haya al menos 30
-   polígonos y guarda `data/geo/colombia_departamentos.geojson`.
+1. **Automático:** `python scripts/descargar_geo.py` prueba, en orden, geoBoundaries (Colombia ADM1), el GeoJSON con códigos DANE
+   de John Guerra, un servicio ArcGIS con la capa DANE y Natural Earth 1:10m; filtra a Colombia, valida que haya al menos 30
+   departamentos y guarda `data/geo/colombia_departamentos.geojson`.
 2. **Oficial (DANE):** descargue del Geoportal del DANE el Marco Geoestadístico Nacional (MGN), nivel departamento, y
    conviértalo con `python scripts/descargar_geo.py --shp RUTA/MGN_DPTO_POLITICO.shp`.
-3. **Confirme el archivo en Git** (`git add data/geo/colombia_departamentos.geojson`) para que la app desplegada lo lea
-   localmente. Si falta, la app muestra la tabla y un botón para descargarlo; nunca un mapa en blanco.
+3. **Confirme el archivo en Git** (`git add data/geo/colombia_departamentos.geojson`) para que la app desplegada lo lea localmente.
+
+La app reconoce el departamento por código DANE (`DPTO_CCDGO`, `DPTO`), por código ISO 3166-2 (`CO-NAR`) o por nombre. Si la
+geometría falta, la página muestra el ranking y la matriz de calor y ofrece un botón para descargarla; nunca un mapa en blanco.
 
 ## Datos departamentales
 

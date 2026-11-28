@@ -10,9 +10,10 @@ Verifica, sin intervención manual:
   4. Departamental Nariño 2022 en el mapa frente a la Tabla 4.
   5. Simulador    cotas, monotonicidad, inversión acotada y propiedades de la trayectoria impulso-respuesta.
   6. Asistente    respuestas con los términos esperados y rechazo de preguntas fuera del artículo.
-  7. Mapa         construcción de la coropleta y presencia de la geometría local.
+  7. Mapa         lectura de cuatro formatos de geometría, 33 departamentos, modos de comparación, puestos y colores.
   8. Diseño       contraste de color WCAG 2.1 (texto ≥ 4,5:1).
   9. Páginas      ejecución completa de las ocho páginas con un Streamlit simulado (detecta errores de código).
+ 10. Código       compilación, importaciones sin uso, marcadores pendientes y estructura de las páginas.
 
 Salidas: data/auditoria/auditoria.json (lo lee la página de Metodología) y AUDITORIA.md.
 """
@@ -188,23 +189,89 @@ for preg in ("¿Cuál es la capital de Francia?", "¿Quién ganó el mundial de 
 chk("Asistente", "Sin clave de API funciona en modo extractivo", asistente.clave_api(None) is None or bool(os.environ.get("ANTHROPIC_API_KEY")))
 
 # 7. Mapa ------------------------------------------------------------------------------------------
-cuadros = {"type": "FeatureCollection", "features": [
-    {"type": "Feature", "properties": {"DPTO": c, "cod_dane": c, "nombre_norm": ""},
-     "geometry": {"type": "Polygon", "coordinates": [[[i, 0], [i + 1, 0], [i + 1, 1], [i, 1], [i, 0]]]}} for i, c in enumerate(d22["cod_dane"])]}
-try:
-    fig = mapas.coropleta(cuadros, d22, "LU4", "LU4")
-    chk("Mapa", "La coropleta se construye con geometría vectorial local", len(fig.data) >= 2, f"{len(fig.data)} capas", "≥ 2 capas")
-    chk("Mapa", "Sin dependencias de Mapbox ni teselas externas", all(getattr(tr_, "type", "choropleth") == "choropleth" for tr_ in fig.data))
-except Exception as e:
-    chk("Mapa", "La coropleta se construye con geometría vectorial local", False, f"{type(e).__name__}: {e}", "sin error")
+from src import territorio  # noqa: E402
+
+NOMBRES = tuple(zip(d22["cod_dane"], d22["departamento"]))
+ISO_INV = {v: k for k, v in mapas.ISO_A_DANE.items()}
+
+
+def _cuadro(i: int, multi: bool = False) -> dict:
+    x, y = -78 + (i % 6) * 1.8, -3 + (i // 6) * 2.2
+    anillo = [[x, y], [x + 1.5, y], [x + 1.5, y + 1.8], [x, y + 1.8], [x, y]]
+    return {"type": "MultiPolygon", "coordinates": [[anillo], [[[a + 0.1, b + 0.1] for a, b in anillo]]]} if multi else \
+        {"type": "Polygon", "coordinates": [anillo]}
+
+
+FORMATOS = {
+    "códigos DANE (gist, MGN)": lambda i, c, n: {"DPTO": c, "NOMBRE_DPT": n.upper()},
+    "códigos ISO 3166-2 (geoBoundaries)": lambda i, c, n: {"shapeISO": f"CO-{ISO_INV[c]}", "shapeName": n, "shapeGroup": "COL"},
+    "Natural Earth (con otro país)": lambda i, c, n: {"iso_3166_2": f"CO-{ISO_INV[c]}", "adm0_a3": "COL", "name": n},
+    "solo nombres (con alias)": lambda i, c, n: {"NAME_1": {"11": "Santafé de Bogotá D.C.", "88": "Archipiélago de San Andrés"}.get(c, n)},
+}
+with tempfile.TemporaryDirectory() as tmp:
+    for nombre_f, props in FORMATOS.items():
+        feats = [{"type": "Feature", "properties": props(i, c, n), "geometry": _cuadro(i, multi=(i % 5 == 0))}
+                 for i, (c, n) in enumerate(NOMBRES)]
+        if "Natural" in nombre_f:
+            feats.append({"type": "Feature", "properties": {"iso_3166_2": "PE-LIM", "adm0_a3": "PER", "name": "Lima"}, "geometry": _cuadro(40)})
+        ruta_f = Path(tmp) / f"{abs(hash(nombre_f))}.geojson"
+        ruta_f.write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
+        try:
+            g = mapas.cargar_geometria(str(ruta_f), NOMBRES)
+            chk("Mapa", f"Geometría en formato «{nombre_f}»: 33 departamentos identificados", len(g) == 33 and set(g) == set(d22["cod_dane"]),
+                len(g), 33)
+        except Exception as e:
+            chk("Mapa", f"Geometría en formato «{nombre_f}»: 33 departamentos identificados", False, f"{type(e).__name__}: {e}", 33)
+    geo_prueba = g
+x0, x1, y0, y1 = mapas.RECUADRO["caja"]
+sa = [p for r in geo_prueba[mapas.SAN_ANDRES]["anillos"] for p in r]
+chk("Mapa", "San Andrés se reubica dentro del recuadro insular", all(x0 <= x <= x1 and y0 <= y <= y1 for x, y in sa), "", "dentro del recuadro")
+enclave = {"type": "FeatureCollection", "features": [
+    {"type": "Feature", "properties": {"DPTO": "25"}, "geometry": {"type": "Polygon", "coordinates": [
+        [[-75, 4], [-73, 4], [-73, 6], [-75, 6], [-75, 4]], [[-74.3, 4.5], [-74.0, 4.5], [-74.0, 4.8], [-74.3, 4.8], [-74.3, 4.5]]]}},
+    {"type": "Feature", "properties": {"DPTO": "11"}, "geometry": {"type": "Polygon", "coordinates": [
+        [[-74.3, 4.5], [-74.0, 4.5], [-74.0, 4.8], [-74.3, 4.8], [-74.3, 4.5]]]}}]
+    + [{"type": "Feature", "properties": {"DPTO": c}, "geometry": _cuadro(i)} for i, c in enumerate(d22["cod_dane"]) if c not in ("11", "25")]}
+with tempfile.TemporaryDirectory() as tmp:
+    rf = Path(tmp) / "enclave.geojson"
+    rf.write_text(json.dumps(enclave), encoding="utf-8")
+    ge = mapas.cargar_geometria(str(rf), NOMBRES)
+orden_geo = list(ge)
+chk("Mapa", "Enclave (Bogotá) se dibuja después de Cundinamarca y sin huecos", orden_geo.index("11") > orden_geo.index("25")
+    and len(ge["25"]["anillos"]) == 1, f"posiciones {orden_geo.index('25')} → {orden_geo.index('11')}", "Bogotá encima")
+chk("Mapa", "Interpolación de color: extremos de la escala", mapas.color_en(mapas.ESCALA_CALIDA, 0) == "#f7ebdd" and
+    mapas.color_en(mapas.ESCALA_CALIDA, 1) == "#7e2714" and mapas.color_en(mapas.ESCALA_CALIDA, 7) == "#7e2714")
+chk("Mapa", "Interpolación de color: punto medio de la escala divergente es neutro", mapas.color_en(mapas.ESCALA_DIVERGENTE, 0.5) == "#f7f3ea")
+nac22 = datos.valor(ind, "Colombia", 2022, "LU4")
+for modo in territorio.MODOS:
+    pr = territorio.preparar(d22, "LU4", modo, nac22, True)
+    chk("Mapa", f"Modo «{territorio.MODOS[modo]}»: valor para los 33 departamentos", len(pr["valores"]) == 33 and len(pr["textos"]) == 33,
+        len(pr["valores"]), 33)
+    if modo == "narino":
+        cerca("Mapa", "Modo diferencia: Nariño = 0", pr["valores"]["52"], 0.0, 1e-12)
+    fig = mapas.coropleta(geo_prueba, pr["valores"], pr["textos"], pr["escala"], pr["zmin"], pr["zmax"], pr["barra"], pr["atenuados"],
+                          etiqueta_narino=pr["etiqueta"], centrar_cero=pr["centrar"])
+    chk("Mapa", f"Modo «{territorio.MODOS[modo]}»: 33 polígonos + contorno de Nariño + barra de color", len(fig.data) == 35, len(fig.data), 35)
+    chk("Mapa", f"Modo «{territorio.MODOS[modo]}»: sin Mapbox, teselas ni proyecciones externas",
+        all(getattr(t_, "type", "scatter") == "scatter" for t_ in fig.data))
+p_lu1, n_r = territorio.puesto(d22, "LU1")
+p_lu4, _ = territorio.puesto(d22, "LU4")
+orden_lu1 = d22[d22["publicacion_anual_dane"]].sort_values("LU1", ascending=False)["cod_dane"].tolist()
+chk("Mapa", "Puesto de Nariño en LU1 coherente con el orden", orden_lu1.index("52") + 1 == p_lu1 and n_r == 24, f"{p_lu1} de {n_r}", "")
+chk("Mapa", "Nariño sube de puesto entre LU1 y LU4 (2022)", p_lu4 < p_lu1, f"LU1 {p_lu1} → LU4 {p_lu4}", "puesto LU4 < puesto LU1")
+pc = territorio.percentiles(d22, ["LU1", "LU2", "LU3", "LU4"])
+chk("Mapa", "Posiciones relativas en [0, 1] para los 33 departamentos", bool(((pc >= 0) & (pc <= 1)).all().all()) and len(pc) == 33)
 ruta = mapas.archivo_geo()
 if ruta is None:
-    chk("Mapa", "Geometría de Colombia presente en data/geo/", None, "falta: ejecutar scripts/descargar_geo.py", "archivo local")
+    chk("Mapa", "Geometría real de Colombia presente en data/geo/", None, "falta: ejecutar scripts/descargar_geo.py", "archivo local")
 else:
-    gj = mapas.asignar_codigos(mapas.cargar_geometria(str(ruta)), d22)
-    falt = mapas.faltantes(gj, d22[d22["publicacion_anual_dane"]])
-    chk("Mapa", "Geometría de Colombia presente en data/geo/", True, ruta.name, "archivo local")
-    chk("Mapa", "Los 24 departamentos representativos tienen polígono", not falt, ", ".join(falt) or "todos", "todos")
+    try:
+        geo_real = mapas.cargar_geometria(str(ruta), NOMBRES)
+        falt = mapas.faltantes(geo_real, d22)
+        chk("Mapa", "Geometría real de Colombia presente en data/geo/", True, ruta.name, "archivo local")
+        chk("Mapa", "Los 33 departamentos tienen polígono en la geometría real", not falt, ", ".join(falt) or "todos", "todos")
+    except Exception as e:
+        chk("Mapa", "Geometría real de Colombia legible", False, f"{type(e).__name__}: {e}", "legible")
 
 # 8. Diseño ----------------------------------------------------------------------------------------
 for nombre, c1, c2 in estilos.PARES_CONTRASTE:
@@ -267,6 +334,41 @@ with tempfile.TemporaryDirectory() as tmp:
         err = (r.stderr.strip().splitlines() or [""])[-1]
         chk("Páginas", f"La página «{p}» se ejecuta sin errores", r.returncode == 0,
             f"{r.stdout.strip() or 0} gráficos" if r.returncode == 0 else err[:160], "sin errores")
+
+# 10. Código --------------------------------------------------------------------------------------
+import ast  # noqa: E402
+import py_compile  # noqa: E402
+
+fuentes = [RAIZ / "app.py", *sorted((RAIZ / "src").glob("*.py")), *sorted((RAIZ / "paginas").glob("*.py")),
+           RAIZ / "scripts" / "auditoria.py", RAIZ / "scripts" / "descargar_geo.py"]
+for f in fuentes:
+    rel = f.relative_to(RAIZ)
+    try:
+        py_compile.compile(str(f), doraise=True)
+        ok_c = True
+    except py_compile.PyCompileError as e:
+        ok_c = False
+    chk("Código", f"Compila sin errores · {rel}", ok_c)
+    arbol = ast.parse(f.read_text(encoding="utf-8"))
+    usados = {n.id for n in ast.walk(arbol) if isinstance(n, ast.Name)}
+    for n in ast.walk(arbol):
+        if isinstance(n, ast.Attribute):
+            b = n
+            while isinstance(b, ast.Attribute):
+                b = b.value
+            if isinstance(b, ast.Name):
+                usados.add(b.id)
+    sin_uso = [(a.asname or a.name).split(".")[0] for n in ast.walk(arbol) if isinstance(n, (ast.Import, ast.ImportFrom))
+               and not (isinstance(n, ast.ImportFrom) and n.module == "__future__") for a in n.names
+               if (a.asname or a.name).split(".")[0] not in usados]
+    chk("Código", f"Sin importaciones sin uso · {rel}", not sin_uso, ", ".join(sin_uso) or "ninguna", "ninguna")
+    texto_f = f.read_text(encoding="utf-8")
+    marcas = [m for m in ("TODO", "FIXME", "XXX", "breakpoint(") if m in texto_f and f.name != "auditoria.py"]
+    chk("Código", f"Sin marcadores pendientes ni depuración · {rel}", not marcas, ", ".join(marcas) or "ninguno", "ninguno")
+for f in sorted((RAIZ / "paginas").glob("*.py")):
+    if f.name != "__init__.py":
+        arbol = ast.parse(f.read_text(encoding="utf-8"))
+        chk("Código", f"La página define render() · {f.name}", any(isinstance(n, ast.FunctionDef) and n.name == "render" for n in arbol.body))
 
 # Reporte ------------------------------------------------------------------------------------------
 fecha = time.strftime("%Y-%m-%d %H:%M")

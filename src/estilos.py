@@ -22,7 +22,8 @@ NARINO, COLOMBIA = TERRACOTA, NOCHE
 COMPONENTES = {"Desocupados": NOCHE, "Subocupados por horas": OCRE, "Fuerza de trabajo potencial": SALVIA}
 PARES_CONTRASTE = [("Texto sobre fondo", TINTA, ARENA), ("Texto sobre tarjeta", TINTA, PAPEL),
                    ("Texto secundario sobre tarjeta", GRIS, PAPEL), ("Acento terracota sobre tarjeta", TERRACOTA, PAPEL),
-                   ("Texto claro sobre barra lateral", "#ece6d9", NOCHE), ("Texto blanco sobre portada", "#ffffff", NOCHE_2)]
+                   ("Texto claro sobre barra lateral", "#ece6d9", NOCHE), ("Texto blanco sobre portada", "#ffffff", NOCHE_2),
+                   ("Texto del asistente sobre fondo blanco", "#111111", "#ffffff"), ("Marcador de la caja de chat", "#6b7280", "#ffffff")]
 
 
 def _version() -> tuple:
@@ -148,7 +149,14 @@ table.apa tr.grupo td {{ border-top: 2px solid #d9cfbb; }}
 .stTabs [data-baseweb="tab"] {{ background: transparent; border-radius: 10px 10px 0 0; padding: .5rem 1rem; font-weight: 600; }}
 .stTabs [aria-selected="true"] {{ background: var(--papel); }}
 [data-testid="stExpander"] details {{ background: var(--papel); border: 1px solid var(--linea) !important; border-radius: 14px; }}
-[data-testid="stChatMessage"] {{ background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; box-shadow: var(--sombra); }}
+[data-testid="stChatMessage"] {{ background: #ffffff; border: 1px solid var(--linea); border-radius: 16px; box-shadow: var(--sombra); }}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] span, [data-testid="stChatMessage"] em,
+[data-testid="stChatMessage"] strong, [data-testid="stChatMessage"] div, [data-testid="stChatMessageContent"] * {{ color: #111111 !important; }}
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div {{ background: #ffffff !important; border-color: var(--linea) !important; }}
+[data-testid="stChatInput"] textarea {{ color: #111111 !important; -webkit-text-fill-color: #111111 !important; background: #ffffff !important;
+                                        caret-color: var(--terracota); }}
+[data-testid="stChatInput"] textarea::placeholder {{ color: #6b7280 !important; -webkit-text-fill-color: #6b7280 !important; }}
+[data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] {{ background: var(--arena) !important; }}
 .stButton button {{ border-radius: 999px; border: 1px solid var(--linea); background: var(--papel); }}
 .stButton button:hover {{ border-color: var(--terracota); color: var(--terracota); }}
 .stDownloadButton button {{ border-radius: 999px; }}

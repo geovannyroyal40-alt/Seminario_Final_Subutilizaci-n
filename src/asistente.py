@@ -40,10 +40,12 @@ NOTAS_APP = [
              "efecto nunca supera el componente explicado. La trayectoria impulso-respuesta usa una vida media elegida por el usuario "
              "y el canal de inversión usa un traspaso ilustrativo elegido por el usuario: ninguno de esos parámetros es una estimación del artículo."},
     {"sec": "Aplicación", "sub": "Mapa departamental", "kind": "app", "lang": "es",
-     "text": "El artículo compara Nariño con el total nacional. El mapa departamental es un cálculo complementario con el mismo "
-             "protocolo auditado sobre los microdatos de la GEIH 2022; Nariño y el total nacional coinciden con la Tabla 4 del artículo. "
-             "Los nueve departamentos sin publicación anual del DANE (Arauca, Casanare, Putumayo, San Andrés, Amazonas, Guainía, "
-             "Guaviare, Vaupés y Vichada) se muestran en gris por defecto porque su muestra no es representativa del departamento."},
+     "text": "El artículo compara Nariño con el total nacional. El mapa territorial representa los 32 departamentos y Bogotá con un "
+             "cálculo complementario que usa el mismo protocolo auditado sobre los microdatos de la GEIH 2022; Nariño y el total nacional "
+             "coinciden con la Tabla 4 del artículo. El mapa de calor tiene tres modos: nivel del indicador, diferencia de cada departamento "
+             "frente a Nariño y diferencia frente al total nacional; incluye mini-mapas de LU1 a LU4 y una matriz de calor. Los nueve "
+             "departamentos sin publicación anual del DANE (Arauca, Casanare, Putumayo, San Andrés, Amazonas, Guainía, Guaviare, Vaupés y "
+             "Vichada) aparecen con color atenuado porque su muestra no es representativa del departamento."},
     {"sec": "Aplicación", "sub": "Glosario", "kind": "app", "lang": "es",
      "text": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabajo. LU2 suma el subempleo por "
              "insuficiencia de horas. LU3 suma la fuerza de trabajo potencial. LU4 es la medida compuesta que suma ambos. La latencia es "

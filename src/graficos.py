@@ -198,3 +198,25 @@ def trayectoria(tr: pd.DataFrame, delta: float, inf: float, sup: float) -> go.Fi
     fig.add_hline(y=0, line_color=TINTA, line_width=1)
     fig.update_xaxes(dtick=1)
     return _estilo(fig, alto=380, ytitulo="Cambio en la probabilidad (pp)", xtitulo="Años desde el inicio de la política")
+
+
+def matriz_calor(df: pd.DataFrame, columnas: dict, percentiles: pd.DataFrame, marca_no_rep: set) -> go.Figure:
+    """Departamentos (filas) × indicadores (columnas). Color: posición relativa (0 = menor, 1 = mayor) en cada indicador;
+    texto: valor del indicador. Nariño se resalta con un marco."""
+    filas = [f"<b>{n}</b>" if c == "52" else (f"{n} †" if c in marca_no_rep else n) for c, n in zip(df["cod_dane"], df["departamento"])]
+    z = percentiles[list(columnas)].values
+    texto = [[fmt(v, 1) for v in fila] for fila in df[list(columnas)].values]
+    escala = [[0, "#f3ede1"], [0.5, "#e3a983"], [1, "#8f2f1c"]]
+    fig = go.Figure(go.Heatmap(z=z, x=list(columnas.values()), y=filas, text=texto, texttemplate="%{text}", textfont=dict(size=11),
+                               colorscale=escala, zmin=0, zmax=1, xgap=2, ygap=2, customdata=texto,
+                               colorbar=dict(title=dict(text="Posición relativa", side="right", font=dict(size=12)), thickness=12, len=0.6,
+                                             tickvals=[0, 0.5, 1], ticktext=["Menor", "Media", "Mayor"], outlinewidth=0),
+                               hovertemplate="%{y} · %{x}: %{customdata} %<extra></extra>"))
+    if "52" in set(df["cod_dane"]):
+        i = list(df["cod_dane"]).index("52")
+        fig.add_shape(type="rect", xref="paper", x0=0, x1=1, y0=i - 0.5, y1=i + 0.5, line=dict(color=NOCHE, width=2.4))
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=11.5), gridcolor="rgba(0,0,0,0)", ticks="")
+    fig.update_xaxes(side="top", showline=False, ticks="", tickfont=dict(size=12))
+    fig = _estilo(fig, alto=max(460, 24 * len(df) + 90), leyenda=False)
+    fig.update_layout(margin=dict(l=8, r=8, t=36, b=8))
+    return fig

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-28 10:26",
+ "fecha": "2026-11-28 10:45",
  "verificaciones": [
   {
    "grupo": "Datos",
@@ -1947,15 +1947,55 @@
   },
   {
    "grupo": "Mapa",
-   "verificacion": "La coropleta se construye con geometría vectorial local",
-   "obtenido": "3 capas",
-   "esperado": "≥ 2 capas",
+   "verificacion": "Geometría en formato «códigos DANE (gist, MGN)»: 33 departamentos identificados",
+   "obtenido": "33",
+   "esperado": "33",
    "ok": true,
    "estado": "Superada"
   },
   {
    "grupo": "Mapa",
-   "verificacion": "Sin dependencias de Mapbox ni teselas externas",
+   "verificacion": "Geometría en formato «códigos ISO 3166-2 (geoBoundaries)»: 33 departamentos identificados",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Geometría en formato «Natural Earth (con otro país)»: 33 departamentos identificados",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Geometría en formato «solo nombres (con alias)»: 33 departamentos identificados",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "San Andrés se reubica dentro del recuadro insular",
+   "obtenido": "",
+   "esperado": "dentro del recuadro",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Enclave (Bogotá) se dibuja después de Cundinamarca y sin huecos",
+   "obtenido": "posiciones 0 → 32",
+   "esperado": "Bogotá encima",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Interpolación de color: extremos de la escala",
    "obtenido": "",
    "esperado": "",
    "ok": true,
@@ -1963,7 +2003,119 @@
   },
   {
    "grupo": "Mapa",
-   "verificacion": "Geometría de Colombia presente en data/geo/",
+   "verificacion": "Interpolación de color: punto medio de la escala divergente es neutro",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Nivel del indicador»: valor para los 33 departamentos",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Nivel del indicador»: 33 polígonos + contorno de Nariño + barra de color",
+   "obtenido": "35",
+   "esperado": "35",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Nivel del indicador»: sin Mapbox, teselas ni proyecciones externas",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Diferencia frente a Nariño»: valor para los 33 departamentos",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo diferencia: Nariño = 0",
+   "obtenido": "0.0",
+   "esperado": "0.0 ± 1e-12",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Diferencia frente a Nariño»: 33 polígonos + contorno de Nariño + barra de color",
+   "obtenido": "35",
+   "esperado": "35",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Diferencia frente a Nariño»: sin Mapbox, teselas ni proyecciones externas",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Diferencia frente al total nacional»: valor para los 33 departamentos",
+   "obtenido": "33",
+   "esperado": "33",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Diferencia frente al total nacional»: 33 polígonos + contorno de Nariño + barra de color",
+   "obtenido": "35",
+   "esperado": "35",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Modo «Diferencia frente al total nacional»: sin Mapbox, teselas ni proyecciones externas",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Puesto de Nariño en LU1 coherente con el orden",
+   "obtenido": "24 de 24",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Nariño sube de puesto entre LU1 y LU4 (2022)",
+   "obtenido": "LU1 24 → LU4 9",
+   "esperado": "puesto LU4 < puesto LU1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Posiciones relativas en [0, 1] para los 33 departamentos",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Mapa",
+   "verificacion": "Geometría real de Colombia presente en data/geo/",
    "obtenido": "falta: ejecutar scripts/descargar_geo.py",
    "esperado": "archivo local",
    "ok": null,
@@ -2018,6 +2170,22 @@
    "estado": "Superada"
   },
   {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Texto del asistente sobre fondo blanco",
+   "obtenido": "18.88:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Diseño",
+   "verificacion": "Contraste WCAG · Marcador de la caja de chat",
+   "obtenido": "4.83:1",
+   "esperado": "≥ 4,5:1",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
    "grupo": "Páginas",
    "verificacion": "La página «portada» se ejecuta sin errores",
    "obtenido": "0 gráficos",
@@ -2052,7 +2220,7 @@
   {
    "grupo": "Páginas",
    "verificacion": "La página «mapa» se ejecuta sin errores",
-   "obtenido": "1 gráficos",
+   "obtenido": "2 gráficos",
    "esperado": "sin errores",
    "ok": true,
    "estado": "Superada"
@@ -2078,6 +2246,646 @@
    "verificacion": "La página «metodologia» se ejecuta sin errores",
    "obtenido": "0 gráficos",
    "esperado": "sin errores",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · app.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · app.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · app.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/__init__.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/__init__.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/__init__.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/asistente.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/asistente.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/asistente.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/contenido.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/contenido.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/contenido.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/contexto.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/contexto.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/contexto.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/datos.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/datos.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/datos.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/estilos.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/estilos.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/estilos.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/geodatos.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/geodatos.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/geodatos.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/graficos.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/graficos.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/graficos.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/hallazgos.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/hallazgos.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/hallazgos.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/mapas.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/mapas.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/mapas.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/simulador.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/simulador.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/simulador.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · src/territorio.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · src/territorio.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · src/territorio.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/__init__.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/__init__.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/__init__.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/asistente_pagina.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/asistente_pagina.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/asistente_pagina.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/equipo.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/equipo.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/equipo.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/mapa.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/mapa.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/mapa.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/metodologia.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/metodologia.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/metodologia.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/portada.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/portada.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/portada.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/resultados_estructura.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/resultados_estructura.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/resultados_estructura.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/resultados_medicion.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/resultados_medicion.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/resultados_medicion.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · paginas/simulador_pagina.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · paginas/simulador_pagina.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · paginas/simulador_pagina.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · scripts/auditoria.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · scripts/auditoria.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · scripts/auditoria.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Compila sin errores · scripts/descargar_geo.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin importaciones sin uso · scripts/descargar_geo.py",
+   "obtenido": "ninguna",
+   "esperado": "ninguna",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "Sin marcadores pendientes ni depuración · scripts/descargar_geo.py",
+   "obtenido": "ninguno",
+   "esperado": "ninguno",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · asistente_pagina.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · equipo.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · mapa.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · metodologia.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · portada.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · resultados_estructura.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · resultados_medicion.py",
+   "obtenido": "",
+   "esperado": "",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Código",
+   "verificacion": "La página define render() · simulador_pagina.py",
+   "obtenido": "",
+   "esperado": "",
    "ok": true,
    "estado": "Superada"
   }

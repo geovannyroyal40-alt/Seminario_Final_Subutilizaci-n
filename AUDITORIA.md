@@ -1,10 +1,10 @@
 # Auditoría de la aplicación
 
-Fecha: 2026-11-28 10:26 · Python 3.13.18 · streamlit no instalado · plotly no instalado · pandas 3.0.5
+Fecha: 2026-11-28 10:45 · Python 3.13.18 · streamlit no instalado · plotly no instalado · pandas 3.0.5
 
 Ejecute `python scripts/auditoria.py` tras instalar `requirements.txt` para repetirla en su entorno: con Plotly instalado, la prueba de páginas valida además cada figura contra el esquema de Plotly.
 
-**259 de 260 verificaciones superadas** · 0 fallidas · 1 pendientes.
+**360 de 361 verificaciones superadas** · 0 fallidas · 1 pendientes.
 
 | Grupo | Verificaciones | Superadas | Fallidas | Pendientes |
 |---|---|---|---|---|
@@ -14,9 +14,10 @@ Ejecute `python scripts/auditoria.py` tras instalar `requirements.txt` para repe
 | Departamental | 8 | 8 | 0 | 0 |
 | Simulador | 19 | 19 | 0 | 0 |
 | Asistente | 9 | 9 | 0 | 0 |
-| Mapa | 3 | 2 | 0 | 1 |
-| Diseño | 6 | 6 | 0 | 0 |
+| Mapa | 22 | 21 | 0 | 1 |
+| Diseño | 8 | 8 | 0 | 0 |
 | Páginas | 8 | 8 | 0 | 0 |
+| Código | 80 | 80 | 0 | 0 |
 
 ## Detalle
 
@@ -265,20 +266,121 @@ Ejecute `python scripts/auditoria.py` tras instalar `requirements.txt` para repe
 | Asistente | Rechaza pregunta fuera del artículo: «¿Cuál es la capital de Francia?» | rechazada | rechazada | Superada |
 | Asistente | Rechaza pregunta fuera del artículo: «¿Quién ganó el mundial de fútbol?» | rechazada | rechazada | Superada |
 | Asistente | Sin clave de API funciona en modo extractivo |  |  | Superada |
-| Mapa | La coropleta se construye con geometría vectorial local | 3 capas | ≥ 2 capas | Superada |
-| Mapa | Sin dependencias de Mapbox ni teselas externas |  |  | Superada |
-| Mapa | Geometría de Colombia presente en data/geo/ | falta: ejecutar scripts/descargar_geo.py | archivo local | Pendiente |
+| Mapa | Geometría en formato «códigos DANE (gist, MGN)»: 33 departamentos identificados | 33 | 33 | Superada |
+| Mapa | Geometría en formato «códigos ISO 3166-2 (geoBoundaries)»: 33 departamentos identificados | 33 | 33 | Superada |
+| Mapa | Geometría en formato «Natural Earth (con otro país)»: 33 departamentos identificados | 33 | 33 | Superada |
+| Mapa | Geometría en formato «solo nombres (con alias)»: 33 departamentos identificados | 33 | 33 | Superada |
+| Mapa | San Andrés se reubica dentro del recuadro insular |  | dentro del recuadro | Superada |
+| Mapa | Enclave (Bogotá) se dibuja después de Cundinamarca y sin huecos | posiciones 0 → 32 | Bogotá encima | Superada |
+| Mapa | Interpolación de color: extremos de la escala |  |  | Superada |
+| Mapa | Interpolación de color: punto medio de la escala divergente es neutro |  |  | Superada |
+| Mapa | Modo «Nivel del indicador»: valor para los 33 departamentos | 33 | 33 | Superada |
+| Mapa | Modo «Nivel del indicador»: 33 polígonos + contorno de Nariño + barra de color | 35 | 35 | Superada |
+| Mapa | Modo «Nivel del indicador»: sin Mapbox, teselas ni proyecciones externas |  |  | Superada |
+| Mapa | Modo «Diferencia frente a Nariño»: valor para los 33 departamentos | 33 | 33 | Superada |
+| Mapa | Modo diferencia: Nariño = 0 | 0.0 | 0.0 ± 1e-12 | Superada |
+| Mapa | Modo «Diferencia frente a Nariño»: 33 polígonos + contorno de Nariño + barra de color | 35 | 35 | Superada |
+| Mapa | Modo «Diferencia frente a Nariño»: sin Mapbox, teselas ni proyecciones externas |  |  | Superada |
+| Mapa | Modo «Diferencia frente al total nacional»: valor para los 33 departamentos | 33 | 33 | Superada |
+| Mapa | Modo «Diferencia frente al total nacional»: 33 polígonos + contorno de Nariño + barra de color | 35 | 35 | Superada |
+| Mapa | Modo «Diferencia frente al total nacional»: sin Mapbox, teselas ni proyecciones externas |  |  | Superada |
+| Mapa | Puesto de Nariño en LU1 coherente con el orden | 24 de 24 |  | Superada |
+| Mapa | Nariño sube de puesto entre LU1 y LU4 (2022) | LU1 24 → LU4 9 | puesto LU4 < puesto LU1 | Superada |
+| Mapa | Posiciones relativas en [0, 1] para los 33 departamentos |  |  | Superada |
+| Mapa | Geometría real de Colombia presente en data/geo/ | falta: ejecutar scripts/descargar_geo.py | archivo local | Pendiente |
 | Diseño | Contraste WCAG · Texto sobre fondo | 13.83:1 | ≥ 4,5:1 | Superada |
 | Diseño | Contraste WCAG · Texto sobre tarjeta | 15.34:1 | ≥ 4,5:1 | Superada |
 | Diseño | Contraste WCAG · Texto secundario sobre tarjeta | 5.88:1 | ≥ 4,5:1 | Superada |
 | Diseño | Contraste WCAG · Acento terracota sobre tarjeta | 5.36:1 | ≥ 4,5:1 | Superada |
 | Diseño | Contraste WCAG · Texto claro sobre barra lateral | 12.66:1 | ≥ 4,5:1 | Superada |
 | Diseño | Contraste WCAG · Texto blanco sobre portada | 12.36:1 | ≥ 4,5:1 | Superada |
+| Diseño | Contraste WCAG · Texto del asistente sobre fondo blanco | 18.88:1 | ≥ 4,5:1 | Superada |
+| Diseño | Contraste WCAG · Marcador de la caja de chat | 4.83:1 | ≥ 4,5:1 | Superada |
 | Páginas | La página «portada» se ejecuta sin errores | 0 gráficos | sin errores | Superada |
 | Páginas | La página «equipo» se ejecuta sin errores | 0 gráficos | sin errores | Superada |
 | Páginas | La página «resultados-medicion» se ejecuta sin errores | 8 gráficos | sin errores | Superada |
 | Páginas | La página «resultados-estructura» se ejecuta sin errores | 4 gráficos | sin errores | Superada |
-| Páginas | La página «mapa» se ejecuta sin errores | 1 gráficos | sin errores | Superada |
+| Páginas | La página «mapa» se ejecuta sin errores | 2 gráficos | sin errores | Superada |
 | Páginas | La página «simulador» se ejecuta sin errores | 2 gráficos | sin errores | Superada |
 | Páginas | La página «asistente» se ejecuta sin errores | 0 gráficos | sin errores | Superada |
 | Páginas | La página «metodologia» se ejecuta sin errores | 0 gráficos | sin errores | Superada |
+| Código | Compila sin errores · app.py |  |  | Superada |
+| Código | Sin importaciones sin uso · app.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · app.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/__init__.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/__init__.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/__init__.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/asistente.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/asistente.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/asistente.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/contenido.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/contenido.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/contenido.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/contexto.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/contexto.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/contexto.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/datos.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/datos.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/datos.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/estilos.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/estilos.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/estilos.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/geodatos.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/geodatos.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/geodatos.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/graficos.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/graficos.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/graficos.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/hallazgos.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/hallazgos.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/hallazgos.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/mapas.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/mapas.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/mapas.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/simulador.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/simulador.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/simulador.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · src/territorio.py |  |  | Superada |
+| Código | Sin importaciones sin uso · src/territorio.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · src/territorio.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/__init__.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/__init__.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/__init__.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/asistente_pagina.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/asistente_pagina.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/asistente_pagina.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/equipo.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/equipo.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/equipo.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/mapa.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/mapa.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/mapa.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/metodologia.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/metodologia.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/metodologia.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/portada.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/portada.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/portada.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/resultados_estructura.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/resultados_estructura.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/resultados_estructura.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/resultados_medicion.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/resultados_medicion.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/resultados_medicion.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · paginas/simulador_pagina.py |  |  | Superada |
+| Código | Sin importaciones sin uso · paginas/simulador_pagina.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · paginas/simulador_pagina.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · scripts/auditoria.py |  |  | Superada |
+| Código | Sin importaciones sin uso · scripts/auditoria.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · scripts/auditoria.py | ninguno | ninguno | Superada |
+| Código | Compila sin errores · scripts/descargar_geo.py |  |  | Superada |
+| Código | Sin importaciones sin uso · scripts/descargar_geo.py | ninguna | ninguna | Superada |
+| Código | Sin marcadores pendientes ni depuración · scripts/descargar_geo.py | ninguno | ninguno | Superada |
+| Código | La página define render() · asistente_pagina.py |  |  | Superada |
+| Código | La página define render() · equipo.py |  |  | Superada |
+| Código | La página define render() · mapa.py |  |  | Superada |
+| Código | La página define render() · metodologia.py |  |  | Superada |
+| Código | La página define render() · portada.py |  |  | Superada |
+| Código | La página define render() · resultados_estructura.py |  |  | Superada |
+| Código | La página define render() · resultados_medicion.py |  |  | Superada |
+| Código | La página define render() · simulador_pagina.py |  |  | Superada |
