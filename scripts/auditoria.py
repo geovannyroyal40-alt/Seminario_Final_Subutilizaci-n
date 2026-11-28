@@ -176,7 +176,10 @@ chk("Simulador", "Parámetros extremos se acotan (sin explosión)", len(te) <= 2
 
 # 6. Asistente -------------------------------------------------------------------------------------
 fichas = asistente.construir_fichas(ind, zs, dis, ob, val, dep)
-idx = asistente.Indice(corpus + asistente.NOTAS_APP + fichas)
+from src import contenido  # noqa: E402
+idx = asistente.indice_completo(datos, contenido)
+chk("Asistente", "Corpus del modelo RAG con artículo, referencias, fichas y conocimiento de la app",
+    {p.get("kind") for p in idx.pasajes} >= {"texto", "referencia", "dato", "conocimiento", "app"}, len(idx.pasajes), "cinco fuentes")
 chk("Asistente", "Fichas de datos generadas desde los CSV", len(fichas) >= 80, len(fichas), "≥ 80")
 f23 = next(f for f in fichas if f["sub"] == "Tabla 4 · Nariño 2023" and f["lang"] == "es")
 chk("Asistente", "Ficha Tabla 4 · Nariño 2023 copia LU4 de la tabla", f23["valores"]["LU4"] == datos.fmt(datos.valor(ind, "Nariño", 2023, "LU4"), 2, " %"),
@@ -197,10 +200,17 @@ for preg in ("¿Cuál es la capital de Francia?", "¿Quién ganó el mundial de 
     r = asistente.consultar(idx, preg)
     chk("Asistente", f"Rechaza pregunta fuera del artículo: «{preg}»", not r["hits"], "rechazada" if not r["hits"] else "respondida", "rechazada")
 from scripts import evaluar_asistente  # noqa: E402
-for nombre, ruta, minimo in (("ajuste", evaluar_asistente.CASOS, 0.9), ("control", evaluar_asistente.CONTROL, 0.85)):
+for nombre, ruta, minimo in (("ajuste", evaluar_asistente.CASOS, 0.9), ("control", evaluar_asistente.CONTROL, 0.85),
+                             ("dudas abiertas", evaluar_asistente.AMPLIA, 0.85), ("preguntas nuevas", evaluar_asistente.CIEGA, 0.8)):
     ev = evaluar_asistente.evaluar(idx, ruta=ruta)
     chk("Asistente", f"Exactitud en el conjunto de {nombre} ({ev['n']} preguntas)", ev["exactitud"] >= minimo,
         f"{ev['aciertos']}/{ev['n']}", f"≥ {minimo:.0%}")
+r = asistente.consultar(idx, "Compara LU4 de Nariño y Colombia en 2024")
+resp = asistente.respuesta_extractiva(r["hits"], r["q"], ent=r["ent"], idioma=r["idioma"])
+chk("Asistente", "Comparación entre territorios con el valor de cada ficha", "27,02" in resp and "20,69" in resp, resp[:90] + "…", "27,02 y 20,69")
+pag = (RAIZ / "paginas" / "asistente_pagina.py").read_text(encoding="utf-8")
+chk("Asistente", "Título «Asistente investigativo (modelo RAG)» en la página y en la navegación",
+    'TITULO = "Asistente investigativo (modelo RAG)"' in pag and "Asistente investigativo (modelo RAG)" in (RAIZ / "app.py").read_text(encoding="utf-8"))
 chk("Asistente", "Sin clave de API funciona en modo extractivo", asistente.clave_api(None) is None or bool(os.environ.get("ANTHROPIC_API_KEY")))
 
 # 7. Mapa ------------------------------------------------------------------------------------------

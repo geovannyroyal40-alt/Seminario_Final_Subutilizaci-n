@@ -1,0 +1,17 @@
+[
+ {"tipo": "concepto", "pregunta": "¿Qué diferencia hay entre LU3 y LU4?", "esperado": ["subocupados por horas", "subempleo"]},
+ {"tipo": "articulo", "pregunta": "¿Por qué no se compara 2021 con el DANE?", "esperado": ["marco"]},
+ {"tipo": "articulo", "pregunta": "¿Qué pasa con las mujeres en Nariño frente a los hombres?", "esperado": ["32,5", "14,2"]},
+ {"tipo": "articulo", "pregunta": "¿Cuál es la conclusión principal del artículo?", "esperado": ["LU4", "cambia de signo"]},
+ {"tipo": "articulo", "pregunta": "¿Qué aporta el artículo al conocimiento?", "esperado": ["contribuye", "aporta"]},
+ {"tipo": "dato", "pregunta": "¿Cuál fue la tasa de ocupación de Nariño en 2025?", "esperado": ["69,62", "69,6"]},
+ {"tipo": "dato", "pregunta": "¿Cuánto vale la disimilitud por informalidad entre los subocupados?", "esperado": ["0,05"]},
+ {"tipo": "dato", "pregunta": "¿Cuál es la probabilidad de subocupación por horas en Nariño en el modelo B?", "esperado": ["14,22"]},
+ {"tipo": "comparacion", "pregunta": "Compara la latencia de Nariño y Colombia en 2023", "esperado": ["73,34", "55,37"]},
+ {"tipo": "tendencia", "pregunta": "¿Cómo cambió la tasa de desocupación de Colombia entre 2021 y 2025?", "esperado": ["13,76", "8,89"]},
+ {"tipo": "departamento", "pregunta": "¿Cuál es la LU4 del Valle del Cauca?", "esperado": ["26,8"]},
+ {"tipo": "ingles", "pregunta": "What share of underutilization in Nariño is time-related underemployment in 2024?", "esperado": ["51.87"]},
+ {"tipo": "seguimiento", "historial": ["¿Cuál fue LU2 de Nariño en 2022?"], "pregunta": "¿y en 2025?", "esperado": ["18,34"]},
+ {"tipo": "fuera", "pregunta": "¿Cómo se juega ajedrez?", "esperado": []},
+ {"tipo": "fuera", "pregunta": "Recomiéndame una película", "esperado": []}
+]

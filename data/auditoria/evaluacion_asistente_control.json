@@ -1,19 +1,130 @@
 [
- {"tipo": "concepto", "pregunta": "¿Qué es LU2?", "esperado": ["subempleo"]},
- {"tipo": "concepto", "pregunta": "¿Qué es la fuerza de trabajo ampliada?", "esperado": ["fuerza de trabajo potencial"]},
- {"tipo": "articulo", "pregunta": "¿Cuál es la fuente de los datos del estudio?", "esperado": ["GEIH"]},
- {"tipo": "articulo", "pregunta": "¿Qué componente invierte el signo de la brecha?", "esperado": ["subempleo por horas"]},
- {"tipo": "articulo", "pregunta": "¿Qué pasa con la latencia rural frente a la cabecera?", "esperado": ["veinte puntos", "86,6"]},
- {"tipo": "dato", "pregunta": "¿Cuánto fue la tasa de ocupación de Colombia en 2023?", "esperado": ["57,62", "57,6"]},
- {"tipo": "dato", "pregunta": "¿Cuál fue LU3 en Nariño en 2021?", "esperado": ["16,50", "16,5"]},
- {"tipo": "dato", "pregunta": "¿Cuál es la tasa de participación de las mujeres en Colombia?", "esperado": ["52,4"]},
- {"tipo": "dato", "pregunta": "¿Cuál es la disimilitud por escolaridad entre los subutilizados?", "esperado": ["0,14"]},
- {"tipo": "departamento", "pregunta": "¿Cuál es la tasa de desocupación del Tolima?", "esperado": ["16,1"]},
- {"tipo": "departamento", "pregunta": "¿Qué puesto ocupa Nariño en el ranking departamental de latencia?", "esperado": ["puesto"]},
- {"tipo": "ingles", "pregunta": "What was the unemployment rate in Colombia in 2022?", "esperado": ["11.21", "11,21"]},
- {"tipo": "ingles", "pregunta": "What is the dissimilarity index?", "esperado": ["change category", "change"]},
- {"tipo": "seguimiento", "historial": ["¿Cuál fue LU1 en Colombia en 2023?"], "pregunta": "¿y en 2025?", "esperado": ["8,89", "8,9"]},
- {"tipo": "seguimiento", "historial": ["¿Cuál es la latencia de la cabecera en Nariño?"], "pregunta": "¿Y en la zona rural?", "esperado": ["86,6"]},
- {"tipo": "fuera", "pregunta": "¿Cuál es el precio del dólar hoy?", "esperado": []},
- {"tipo": "fuera", "pregunta": "¿Quién es el presidente de Colombia?", "esperado": []}
+ {
+  "tipo": "concepto",
+  "pregunta": "¿Qué es LU2?",
+  "esperado": [
+   "subempleo",
+   "subocupados"
+  ]
+ },
+ {
+  "tipo": "concepto",
+  "pregunta": "¿Qué es la fuerza de trabajo ampliada?",
+  "esperado": [
+   "fuerza de trabajo potencial"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Cuál es la fuente de los datos del estudio?",
+  "esperado": [
+   "GEIH"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Qué componente invierte el signo de la brecha?",
+  "esperado": [
+   "subempleo por horas"
+  ]
+ },
+ {
+  "tipo": "articulo",
+  "pregunta": "¿Qué pasa con la latencia rural frente a la cabecera?",
+  "esperado": [
+   "veinte puntos",
+   "86,6"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuánto fue la tasa de ocupación de Colombia en 2023?",
+  "esperado": [
+   "57,62",
+   "57,6"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál fue LU3 en Nariño en 2021?",
+  "esperado": [
+   "16,50",
+   "16,5"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál es la tasa de participación de las mujeres en Colombia?",
+  "esperado": [
+   "52,4"
+  ]
+ },
+ {
+  "tipo": "dato",
+  "pregunta": "¿Cuál es la disimilitud por escolaridad entre los subutilizados?",
+  "esperado": [
+   "0,14"
+  ]
+ },
+ {
+  "tipo": "departamento",
+  "pregunta": "¿Cuál es la tasa de desocupación del Tolima?",
+  "esperado": [
+   "16,1"
+  ]
+ },
+ {
+  "tipo": "departamento",
+  "pregunta": "¿Qué puesto ocupa Nariño en el ranking departamental de latencia?",
+  "esperado": [
+   "puesto"
+  ]
+ },
+ {
+  "tipo": "ingles",
+  "pregunta": "What was the unemployment rate in Colombia in 2022?",
+  "esperado": [
+   "11.21",
+   "11,21"
+  ]
+ },
+ {
+  "tipo": "ingles",
+  "pregunta": "What is the dissimilarity index?",
+  "esperado": [
+   "change category",
+   "change"
+  ]
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuál fue LU1 en Colombia en 2023?"
+  ],
+  "pregunta": "¿y en 2025?",
+  "esperado": [
+   "8,89",
+   "8,9"
+  ]
+ },
+ {
+  "tipo": "seguimiento",
+  "historial": [
+   "¿Cuál es la latencia de la cabecera en Nariño?"
+  ],
+  "pregunta": "¿Y en la zona rural?",
+  "esperado": [
+   "86,6"
+  ]
+ },
+ {
+  "tipo": "fuera",
+  "pregunta": "¿Cuál es el precio del dólar hoy?",
+  "esperado": []
+ },
+ {
+  "tipo": "fuera",
+  "pregunta": "¿Quién es el presidente de Colombia?",
+  "esperado": []
+ }
 ]

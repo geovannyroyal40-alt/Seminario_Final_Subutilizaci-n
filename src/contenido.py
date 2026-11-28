@@ -53,6 +53,15 @@ GLOSARIO = {
     "Componente explicado (Oaxaca-Blinder)": "Parte de la brecha atribuible a diferencias en características observables entre Nariño y el resto del país.",
 }
 
+FICHA_TECNICA = [
+    ("Fuente", "Microdatos de la Gran Encuesta Integrada de Hogares (GEIH) del DANE, 2021–2025, doce meses por año."),
+    ("Unidad de análisis", "Persona de 15 años y más (población en edad de trabajar)."),
+    ("Ponderación", "Factor de expansión mensual dividido entre los meses procesados del año (FEX_C18 en 2022–2025)."),
+    ("Comparación", "Nariño frente al total nacional (Enfoques 1 y 2) y frente al resto del país (Enfoque 3)."),
+    ("Auditoría de la base", "La base de 2022–2025 se reconstruyó desde los microdatos crudos y superó 145 verificaciones contra el artículo y el DANE."),
+    ("Diseño", "Descriptivo y comparativo de cortes transversales repetidos; no establece causalidad."),
+]
+
 LIMITACIONES = [
     "Diseño descriptivo de cortes transversales repetidos: no identifica relaciones causales.",
     "Sin variables de diseño muestral públicas, los indicadores no tienen errores estándar; los de la descomposición provienen de un bootstrap de hogares que no replica el diseño.",
@@ -94,6 +103,6 @@ RECORRIDO = [
     "<b>Resultados II</b>: estructura y explicación — disimilitud, Oaxaca-Blinder y confrontación de los tres enfoques.",
     "<b>Mapa territorial</b>: Nariño frente a los demás departamentos, con datos y advertencias de representatividad.",
     "<b>Econometría planeativa</b>: escenarios acotados construidos sobre la descomposición del artículo.",
-    "<b>Asistente</b>: preguntas sobre el artículo con respuestas citadas.",
+    "<b>Asistente investigativo (modelo RAG)</b>: dudas sobre la investigación, respondidas con los pasajes y datos del artículo citados.",
     "<b>Metodología</b>: ficha técnica, glosario, limitaciones, trazabilidad y auditoría de la aplicación.",
 ]

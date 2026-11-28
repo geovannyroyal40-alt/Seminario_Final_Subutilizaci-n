@@ -30,7 +30,7 @@ PAGINAS = {
     "Herramientas": [
         st.Page(mapa.render, title="Mapa territorial", icon=":material/map:", url_path="mapa"),
         st.Page(simulador_pagina.render, title="Econometría planeativa", icon=":material/tune:", url_path="simulador"),
-        st.Page(asistente_pagina.render, title="Asistente investigativo", icon=":material/forum:", url_path="asistente"),
+        st.Page(asistente_pagina.render, title="Asistente investigativo (modelo RAG)", icon=":material/forum:", url_path="asistente"),
     ],
     "Referencia": [
         st.Page(metodologia.render, title="Metodología y trazabilidad", icon=":material/menu_book:", url_path="metodologia"),

@@ -51,7 +51,8 @@ p, li, label, .stMarkdown {{ font-family: var(--sans); }}
 /* Barra lateral */
 section[data-testid="stSidebar"] {{ background: linear-gradient(180deg, {NOCHE} 0%, #0d1a2f 100%); border-right: 0; }}
 section[data-testid="stSidebar"] * {{ color: #ece6d9; }}
-section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"] {{ border-radius: 10px; margin: 1px 0; }}
+section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"] {{ border-radius: 10px; margin: 1px 0; height: auto; }}
+section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"] * {{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }}
 section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"]:hover {{ background: rgba(255,255,255,.07); }}
 section[data-testid="stSidebar"] [data-testid="stNavSectionHeader"] {{ color: #c9b98f !important; letter-spacing: .14em; font-size: .7rem; }}
 .marca {{ padding: .3rem .2rem 1rem .2rem; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: .8rem; }}

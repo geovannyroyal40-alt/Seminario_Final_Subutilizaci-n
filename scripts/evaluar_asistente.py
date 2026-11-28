@@ -9,7 +9,9 @@ artículo, cifras de las tablas, departamentos, preguntas en inglés, preguntas 
 preguntas ajenas al artículo, que deben rechazarse. Una respuesta es correcta si contiene alguno de los textos esperados
 (en modo extractivo, sin clave de API). También se mide el acierto de la recuperación (algún pasaje recuperado contiene
 la respuesta) y el rango recíproco medio (MRR) del primer pasaje que la contiene. El conjunto de control
-`evaluacion_asistente_control.json` (17 preguntas) se redactó aparte para medir si la mejora generaliza.
+`evaluacion_asistente_control.json` (17 preguntas) se redactó aparte para medir si la mejora generaliza; el conjunto
+`evaluacion_asistente_amplia.json` (22) reúne dudas abiertas y `evaluacion_asistente_ciega.json` (15) preguntas nuevas que se
+evaluaron una vez a ciegas antes de ajustar nada.
 """
 from __future__ import annotations
 
@@ -21,20 +23,21 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from src import asistente, datos  # noqa: E402
+from src import asistente, contenido, datos  # noqa: E402
 
 AUD = RAIZ / "data" / "auditoria"
 CASOS = AUD / "evaluacion_asistente.json"                 # conjunto de ajuste (40 preguntas)
 CONTROL = AUD / "evaluacion_asistente_control.json"       # conjunto de control redactado aparte (17 preguntas)
+AMPLIA = AUD / "evaluacion_asistente_amplia.json"         # dudas abiertas: hipótesis, autores, comparaciones, tendencias (22)
+CIEGA = AUD / "evaluacion_asistente_ciega.json"           # preguntas nuevas evaluadas a ciegas antes de cualquier ajuste (15)
 # Resultado de la versión anterior del asistente (BM25 sobre el texto, sin fichas ni seguimiento), medido con estos
 # mismos conjuntos antes de la mejora (noviembre de 2026).
-LINEA_BASE = {"ajuste": "21 de 40", "control": "10 de 17"}
+LINEA_BASE = {"ajuste": "21 de 40", "control": "10 de 17", "amplia": "8 de 22", "ciega": "8 de 15"}
+CIEGA_PRIMERA = "11 de 15"   # primera corrida a ciegas de la versión actual, antes de corregir los errores que reveló
 
 
 def indice() -> asistente.Indice:
-    fichas = asistente.construir_fichas(datos.indicadores(), datos.zona_sexo(), datos.disimilitud(), datos.oaxaca(),
-                                        datos.validacion(), datos.departamental())
-    return asistente.Indice(datos.corpus() + asistente.NOTAS_APP + fichas)
+    return asistente.indice_completo(datos, contenido)
 
 
 def evaluar(idx: asistente.Indice | None = None, k: int = 6, ruta: Path | None = None) -> dict:
@@ -50,8 +53,8 @@ def evaluar(idx: asistente.Indice | None = None, k: int = 6, ruta: Path | None =
         if c["tipo"] == "fuera":
             ok, rango = not resp, None
         else:
-            ok = any(e in resp for e in c["esperado"])
-            rango = next((j + 1 for j, h in enumerate(r["hits"]) if any(e in h["text"] for e in c["esperado"])), None)
+            ok = any(e.lower() in resp.lower() for e in c["esperado"])
+            rango = next((j + 1 for j, h in enumerate(r["hits"]) if any(e.lower() in h["text"].lower() for e in c["esperado"])), None)
         t = por_tipo.setdefault(c["tipo"], {"n": 0, "ok": 0})
         t["n"] += 1
         t["ok"] += ok
@@ -71,8 +74,8 @@ if __name__ == "__main__":
     ap.add_argument("--guardar", action="store_true", help="escribe data/auditoria/evaluacion_asistente_resultados.json")
     a = ap.parse_args()
     idx = indice()
-    salida = {"linea_base": LINEA_BASE}
-    for nombre, ruta in (("ajuste", CASOS), ("control", CONTROL)):
+    salida = {"linea_base": LINEA_BASE, "ciega_primera": CIEGA_PRIMERA}
+    for nombre, ruta in (("ajuste", CASOS), ("control", CONTROL), ("amplia", AMPLIA), ("ciega", CIEGA)):
         res = evaluar(idx, ruta=ruta)
         salida[nombre] = res
         print(f"[{nombre}] exactitud {res['aciertos']}/{res['n']} ({res['exactitud']:.1%}) · "

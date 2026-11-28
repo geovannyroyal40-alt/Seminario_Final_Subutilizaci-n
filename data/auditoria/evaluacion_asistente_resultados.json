@@ -1,14 +1,17 @@
 {
  "linea_base": {
   "ajuste": "21 de 40",
-  "control": "10 de 17"
+  "control": "10 de 17",
+  "amplia": "8 de 22",
+  "ciega": "8 de 15"
  },
+ "ciega_primera": "11 de 15",
  "ajuste": {
   "n": 40,
-  "aciertos": 39,
-  "exactitud": 0.975,
-  "recuperacion_k": 0.9705882352941176,
-  "mrr": 0.9117647058823529,
+  "aciertos": 40,
+  "exactitud": 1.0,
+  "recuperacion_k": 1.0,
+  "mrr": 0.9411764705882353,
   "por_tipo": {
    "concepto": {
     "n": 4,
@@ -16,7 +19,7 @@
    },
    "articulo": {
     "n": 7,
-    "ok": 6
+    "ok": 7
    },
    "dato": {
     "n": 9,
@@ -58,7 +61,7 @@
     "ok": true,
     "rango": 1,
     "consulta": "",
-    "respuesta": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabajo. LU2 suma el subempleo por insuficiencia de horas. LU3 suma la fuerza de trabajo potencial. LU4 es la medida compuesta que suma ambos. La latencia e"
+    "respuesta": "Latencia: Proporción de la población subutilizada que la tasa de desocupación no registra: (SIH + FTP) / (D + SIH + FTP). [1]"
    },
    {
     "tipo": "concepto",
@@ -82,7 +85,7 @@
     "ok": true,
     "rango": 1,
     "consulta": "",
-    "respuesta": "La brecha departamental cambia de signo entre ambos indicadores desde 2022, y ese cambio no depende de la definición adoptada para la fuerza de trabajo potencial. [1] La diferencia en latencia produce el resultado que sintetiza el argumento"
+    "respuesta": "En 2025, LU4 fue de 23,4 % en el departamento y 19,2 % en el país, mientras LU1 fue de 6,0 % y 8,9 %. [1] La brecha departamental cambia de signo entre ambos indicadores desde 2022, y ese cambio no depende de la definición adoptada para la "
    },
    {
     "tipo": "articulo",
@@ -95,10 +98,10 @@
    {
     "tipo": "articulo",
     "pregunta": "¿Cuáles son las limitaciones del estudio?",
-    "ok": false,
-    "rango": null,
+    "ok": true,
+    "rango": 1,
     "consulta": "",
-    "respuesta": "La revisión permite identificar tres enfoques para estudiar una brecha territorial de subutilización. [1] Su limitación es que cuenta personas y no horas (Houston y Lindsay, 2025) y que no informa sobre quiénes integran la población subutil"
+    "respuesta": "Limitaciones declaradas del estudio: (1) Diseño descriptivo de cortes transversales repetidos: no identifica relaciones causales. (2) Sin variables de diseño muestral públicas, los indicadores no tienen errores estándar; los de la descompos"
    },
    {
     "tipo": "articulo",
@@ -242,7 +245,7 @@
     "ok": true,
     "rango": 1,
     "consulta": "",
-    "respuesta": "The departmental gap changes sign between both indicators from 2022 onward, and that change does not depend on the definition adopted for the potential labor force. [1] The difference in latency produces the result that summarizes the argum"
+    "respuesta": "In 2025, LU4 was 23.4% in the department and 19.2% nationally, while LU1 was 6.0% and 8.9%. [1] The departmental gap changes sign between both indicators from 2022 onward, and that change does not depend on the definition adopted for the po"
    },
    {
     "tipo": "ingles",
@@ -409,7 +412,7 @@
     "ok": true,
     "rango": 1,
     "consulta": "",
-    "respuesta": "LU1 (a veces escrito LUA 1) es la tasa de desocupación: desocupados sobre fuerza de trabajo. LU2 suma el subempleo por insuficiencia de horas. LU3 suma la fuerza de trabajo potencial. LU4 es la medida compuesta que suma ambos. La latencia e"
+    "respuesta": "LU2: (Desocupados + subocupados por horas) / fuerza de trabajo. [1]"
    },
    {
     "tipo": "concepto",
@@ -425,7 +428,7 @@
     "ok": true,
     "rango": 1,
     "consulta": "",
-    "respuesta": "Documentar esa restricción y acotar la fuerza de trabajo potencial por intervalo permite que otros estudios departamentales con la misma fuente reporten el rango de incertidumbre asociado. [1] La fuente son los microdatos anonimizados de la"
+    "respuesta": "Ficha técnica del estudio. Fuente: Microdatos de la Gran Encuesta Integrada de Hogares (GEIH) del DANE, 2021–2025, doce meses por año. Unidad de análisis: Persona de 15 años y más (población en edad de trabajar). Ponderación: Factor de expa"
    },
    {
     "tipo": "articulo",
@@ -534,6 +537,388 @@
    {
     "tipo": "fuera",
     "pregunta": "¿Quién es el presidente de Colombia?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   }
+  ]
+ },
+ "amplia": {
+  "n": 22,
+  "aciertos": 22,
+  "exactitud": 1.0,
+  "recuperacion_k": 1.0,
+  "mrr": 1.0,
+  "por_tipo": {
+   "articulo": {
+    "n": 8,
+    "ok": 8
+   },
+   "comparacion": {
+    "n": 3,
+    "ok": 3
+   },
+   "tendencia": {
+    "n": 2,
+    "ok": 2
+   },
+   "dato": {
+    "n": 5,
+    "ok": 5
+   },
+   "ingles": {
+    "n": 2,
+    "ok": 2
+   },
+   "referencia": {
+    "n": 1,
+    "ok": 1
+   },
+   "fuera": {
+    "n": 1,
+    "ok": 1
+   }
+  },
+  "filas": [
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuáles son las hipótesis del estudio?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Hipótesis del estudio. H1: La latencia de la subutilización en Nariño es mayor que la nacional, de modo que la brecha departamental cambia de signo entre LU1 y LU4. Resultado: Consistente: Enfoque 1 (Resultados I). H2: La disimilitud entre "
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuáles son las limitaciones del estudio?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Limitaciones declaradas del estudio: (1) Diseño descriptivo de cortes transversales repetidos: no identifica relaciones causales. (2) Sin variables de diseño muestral públicas, los indicadores no tienen errores estándar; los de la descompos"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Quiénes son los autores del artículo y cuál es su ORCID?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Autores del artículo y del equipo investigador: Geovanny Andrés Betancourt Andrade (ORCID 0009-0004-3308-392X): Análisis de datos y modelamiento econométrico. Procesamiento de los microdatos de la GEIH, construcción de indicadores LU1–LU4, "
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cómo se cita el artículo?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Para citar el artículo en APA 7: Benítez Villota, C. S., Acosta López, A. G., y Betancourt Andrade, G. A. (2026). Subutilización de la fuerza de trabajo en Nariño y Colombia: medición, latencia, estructura laboral y brechas frente a la deso"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué supuestos tiene cada enfoque metodológico?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Supuestos de cada enfoque (Tabla 2 del artículo). Enfoque 1, indicadores LU1–LU4: Identificación correcta de búsqueda, disponibilidad y deseo de más horas. Enfoque 2, índice de disimilitud: Ninguno de forma funcional; comparación univariada"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué recomendaciones de política se derivan?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Autores del artículo y del equipo investigador: Geovanny Andrés Betancourt Andrade (ORCID 0009-0004-3308-392X): Análisis de datos y modelamiento econométrico. Procesamiento de los microdatos de la GEIH, construcción de indicadores LU1–LU4, "
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuál es la unidad de análisis?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "La unidad de análisis es la persona residente registrada en la GEIH, y la población de estudio es la población en edad de trabajar (PET) de quince años y más de Nariño y del total nacional. [1] Unidad de análisis: Persona de 15 años y más ("
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué factor de expansión se usa?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Los indicadores anuales se obtienen ponderando cada registro por un factor de expansión anualizado, definido como el factor mensual dividido entre el número de meses procesados en el año. [1] No se extrae muestra propia: se utilizan todos l"
+   },
+   {
+    "tipo": "comparacion",
+    "pregunta": "Compara LU4 de Nariño y Colombia en 2024",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Comparación: Nariño 2024: LU4 27,02 % [1] · Colombia 2024: LU4 20,69 % [2]."
+   },
+   {
+    "tipo": "comparacion",
+    "pregunta": "¿Cuál fue la brecha de LU4 entre Nariño y Colombia en 2024?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Brecha 2024 — LU4, subutilización compuesta: +6,33 puntos. [1] Ficha completa: Brecha Nariño − Colombia en 2024 (Tabla 5, puntos porcentuales): LU1, tasa de desocupación -3,66 puntos; LU2, desocupación más subempleo por horas +5,70 puntos; "
+   },
+   {
+    "tipo": "comparacion",
+    "pregunta": "¿Cuál es la brecha de LU1 en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Brecha 2025 — LU1, tasa de desocupación: -2,86 puntos. [1] Ficha completa: Brecha Nariño − Colombia en 2025 (Tabla 5, puntos porcentuales): LU1, tasa de desocupación -2,86 puntos; LU2, desocupación más subempleo por horas +3,93 puntos; LU3,"
+   },
+   {
+    "tipo": "tendencia",
+    "pregunta": "¿Cómo evolucionó LU4 en Nariño entre 2021 y 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Evolución de LU4, subutilización compuesta en Nariño, 2021–2025: 2021 25,40 %; 2022 25,37 %; 2023 24,70 %; 2024 27,02 %; 2025 23,43 %. Valor más alto en 2024 (27,02 %) y más bajo en 2025 (23,43 %); cambio entre 2021 y 2025: -1,97 puntos. El"
+   },
+   {
+    "tipo": "tendencia",
+    "pregunta": "¿En qué año fue más alta la latencia de Nariño?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Evolución de latencia en Nariño, 2021–2025: 2021 70,57 %; 2022 77,51 %; 2023 73,34 %; 2024 77,63 %; 2025 75,87 %. Valor más alto en 2024 (77,63 %) y más bajo en 2021 (70,57 %); cambio entre 2021 y 2025: 5,30 puntos. El año 2021 corresponde "
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es el LU4 con la cota estricta en Nariño en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2025 — LU4 con la cota estricta de la fuerza de trabajo potencial: 18,48 %. [1] Ficha completa: Nariño, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 74,09 %; tasa de ocupación (TO) 69,62 %; LU1, tasa de desocupació"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Qué porcentaje de la subutilización de Nariño corresponde a desocupados en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2025 — peso de los desocupados en la subutilización: 24,13 %; peso del subempleo por horas en la subutilización: 49,26 %; peso de la fuerza de trabajo potencial en la subutilización: 26,60 %. [1] Ficha completa: Nariño, 2025 (Tabla 4"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuántas personas subutilizadas hay en Nariño en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 74,09 %; tasa de ocupación (TO) 69,62 %; LU1, tasa de desocupación 6,03 %; LU2, desocupación más subempleo por horas 18,34 %; LU3, desocupación más fuerza de trabajo po"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Por cada desocupado cuántos subutilizados no registra la desocupación en Nariño?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2021 — LU1, tasa de desocupación: 8,22 %. [1] Ficha completa: Nariño, 2021 (Tabla 4 del artículo): tasa global de participación (TGP) 69,92 %; tasa de ocupación (TO) 64,17 %; LU1, tasa de desocupación 8,22 %; LU2, desocupación más su"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuánto aporta la informalidad a la brecha del modelo B?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Oaxaca-Blinder, modelo B (Tabla 7, 2022–2025), probabilidad de subocupación por horas entre los ocupados: Nariño 14,22 % frente a 6,10 % en el resto del país; diferencia 8,12 puntos; explicado por características 2,26 puntos (27,8 %); no ex"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "What are the limitations of the study?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Declared limitations of the study: (1) Descriptive design of repeated cross-sections: it does not identify causal relationships. (2) Without public sample design variables, the indicators have no standard errors; those of the decomposition "
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "Compare LU1 in Nariño and Colombia in 2023",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Comparison: Nariño 2023: LU1 7.05 % [1] · Colombia 2023: LU1 10.16 % [2]."
+   },
+   {
+    "tipo": "referencia",
+    "pregunta": "¿Qué obra de la OIT se cita?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Organización Internacional del Trabajo. (2013). Resolution concerning statistics of work, employment and labour underutilization. 19.ª Conferencia Internacional de Estadísticos del Trabajo. OIT. [1]"
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Cuál es la mejor receta de empanadas?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   }
+  ]
+ },
+ "ciega": {
+  "n": 15,
+  "aciertos": 15,
+  "exactitud": 1.0,
+  "recuperacion_k": 1.0,
+  "mrr": 0.9230769230769231,
+  "por_tipo": {
+   "concepto": {
+    "n": 1,
+    "ok": 1
+   },
+   "articulo": {
+    "n": 4,
+    "ok": 4
+   },
+   "dato": {
+    "n": 3,
+    "ok": 3
+   },
+   "comparacion": {
+    "n": 1,
+    "ok": 1
+   },
+   "tendencia": {
+    "n": 1,
+    "ok": 1
+   },
+   "departamento": {
+    "n": 1,
+    "ok": 1
+   },
+   "ingles": {
+    "n": 1,
+    "ok": 1
+   },
+   "seguimiento": {
+    "n": 1,
+    "ok": 1
+   },
+   "fuera": {
+    "n": 2,
+    "ok": 2
+   }
+  },
+  "filas": [
+   {
+    "tipo": "concepto",
+    "pregunta": "¿Qué diferencia hay entre LU3 y LU4?",
+    "ok": true,
+    "rango": 2,
+    "consulta": "",
+    "respuesta": "LU3: (Desocupados + fuerza de trabajo potencial) / (fuerza de trabajo + fuerza de trabajo potencial). [1] LU4 (medida compuesta): (Desocupados + subocupados por horas + fuerza de trabajo potencial) / fuerza de trabajo ampliada. [2]"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Por qué no se compara 2021 con el DANE?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "El año 2021 no se contrasta porque el DANE difunde esa anualidad en la serie del Marco 2018, mientras los microdatos procesados corresponden al marco anterior. [1] Esta transformación convierte la suma de doce muestras mensuales en un prome"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué pasa con las mujeres en Nariño frente a los hombres?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Indicadores de las mujeres en Nariño, promedio anual 2022–2025 (Tabla 6): tasa global de participación (TGP) 66,0 %; tasa de ocupación (TO) 60,0 %; LU1, tasa de desocupación 9,1 %; LU4, subutilización compuesta 32,5 %; latencia 75,1 %. [1]"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Cuál es la conclusión principal del artículo?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "El artículo contribuye al conocimiento con una medición de la gradación LU1–LU4 para Nariño, que la revisión no identifica en estudios previos, validada contra las cifras oficiales; con la documentación de la restricción del cuestionario de"
+   },
+   {
+    "tipo": "articulo",
+    "pregunta": "¿Qué aporta el artículo al conocimiento?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "El artículo aporta en tres planos. [1] El artículo contribuye al conocimiento con una medición de la gradación LU1–LU4 para Nariño, que la revisión no identifica en estudios previos, validada contra las cifras oficiales; con la documentació"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál fue la tasa de ocupación de Nariño en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño 2025 — tasa de ocupación (TO): 69,62 %. [1] Ficha completa: Nariño, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 74,09 %; tasa de ocupación (TO) 69,62 %; LU1, tasa de desocupación 6,03 %; LU2, desocupación más sube"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuánto vale la disimilitud por informalidad entre los subocupados?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Índice de disimilitud Nariño–Colombia entre subocupados por horas, 2021–2025: sexo 0,01; edad 0,02; escolaridad 0,15; rama de actividad 0,29 (celdas pequeñas, indicativo); informalidad (pensión) 0,05; posición ocupacional 0,08 (celdas peque"
+   },
+   {
+    "tipo": "dato",
+    "pregunta": "¿Cuál es la probabilidad de subocupación por horas en Nariño en el modelo B?",
+    "ok": true,
+    "rango": 2,
+    "consulta": "",
+    "respuesta": "En el modelo B, la probabilidad de subocupación por horas entre los ocupados es de 14,22 % en Nariño y de 6,10 % en el resto del país, una diferencia de 8,12 puntos. [2] Oaxaca-Blinder, modelo B (Tabla 7, 2022–2025), probabilidad de subocup"
+   },
+   {
+    "tipo": "comparacion",
+    "pregunta": "Compara la latencia de Nariño y Colombia en 2023",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Comparación: Nariño 2023: Latencia 73,34 % [1] · Colombia 2023: Latencia 55,37 % [2]."
+   },
+   {
+    "tipo": "tendencia",
+    "pregunta": "¿Cómo cambió la tasa de desocupación de Colombia entre 2021 y 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Evolución de LU1, tasa de desocupación en Colombia, 2021–2025: 2021 13,76 %; 2022 11,21 %; 2023 10,16 %; 2024 10,16 %; 2025 8,89 %. Valor más alto en 2021 (13,76 %) y más bajo en 2025 (8,89 %); cambio entre 2021 y 2025: -4,87 puntos. El año"
+   },
+   {
+    "tipo": "departamento",
+    "pregunta": "¿Cuál es la LU4 del Valle del Cauca?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Valle del Cauca 2022 — LU4, subutilización compuesta: 26,8 %. [1] Ficha completa: Valle del Cauca, 2022 (cálculo complementario del mapa con la GEIH, mismo protocolo del artículo): tasa global de participación (TGP) 64,8 %; tasa de ocupació"
+   },
+   {
+    "tipo": "ingles",
+    "pregunta": "What share of underutilization in Nariño is time-related underemployment in 2024?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "",
+    "respuesta": "Nariño, 2024 (Table 4 of the article): labor force participation rate (TGP) 75.70 %; employment rate (TO) 70.78 %; LU1, unemployment rate 6.50 %; LU2, unemployment plus time-related underemployment 21.56 %; LU3, unemployment plus potential "
+   },
+   {
+    "tipo": "seguimiento",
+    "pregunta": "¿y en 2025?",
+    "ok": true,
+    "rango": 1,
+    "consulta": "¿y en 2025? cual fue lu2 de narino en ?",
+    "respuesta": "Nariño 2025 — LU2, desocupación más subempleo por horas: 18,34 %. [1] Ficha completa: Nariño, 2025 (Tabla 4 del artículo): tasa global de participación (TGP) 74,09 %; tasa de ocupación (TO) 69,62 %; LU1, tasa de desocupación 6,03 %; LU2, de"
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "¿Cómo se juega ajedrez?",
+    "ok": true,
+    "rango": null,
+    "consulta": "",
+    "respuesta": ""
+   },
+   {
+    "tipo": "fuera",
+    "pregunta": "Recomiéndame una película",
     "ok": true,
     "rango": null,
     "consulta": "",

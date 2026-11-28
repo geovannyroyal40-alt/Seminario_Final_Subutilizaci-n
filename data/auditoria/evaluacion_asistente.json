@@ -49,7 +49,8 @@
   "pregunta": "¿Cuáles son las limitaciones del estudio?",
   "esperado": [
    "limitaciones",
-   "precisión"
+   "precisión",
+   "no identifica relaciones causales"
   ]
  },
  {

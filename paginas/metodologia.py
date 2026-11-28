@@ -15,14 +15,7 @@ def render() -> None:
                           "de la auditoría automática.")
 
     estilos.seccion("Ficha técnica", "Cómo se construyeron los resultados")
-    ficha = [
-        ("Fuente", "Microdatos de la Gran Encuesta Integrada de Hogares (GEIH) del DANE, 2021–2025, doce meses por año."),
-        ("Unidad de análisis", "Persona de 15 años y más (población en edad de trabajar)."),
-        ("Ponderación", "Factor de expansión mensual dividido entre los meses procesados del año (FEX_C18 en 2022–2025)."),
-        ("Comparación", "Nariño frente al total nacional (Enfoques 1 y 2) y frente al resto del país (Enfoque 3)."),
-        ("Auditoría de la base", "La base de 2022–2025 se reconstruyó desde los microdatos crudos y superó 145 verificaciones contra el artículo y el DANE."),
-        ("Diseño", "Descriptivo y comparativo de cortes transversales repetidos; no establece causalidad."),
-    ]
+    ficha = contenido.FICHA_TECNICA
     cols = st.columns(3, gap="medium")
     for i, (t, x) in enumerate(ficha):
         cols[i % 3].markdown(estilos.tarjeta(t, x), unsafe_allow_html=True)

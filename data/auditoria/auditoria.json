@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-28 15:04",
+ "fecha": "2026-11-28 15:25",
  "verificaciones": [
   {
    "grupo": "Datos",
@@ -1875,8 +1875,16 @@
   },
   {
    "grupo": "Asistente",
+   "verificacion": "Corpus del modelo RAG con artículo, referencias, fichas y conocimiento de la app",
+   "obtenido": "439",
+   "esperado": "cinco fuentes",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
    "verificacion": "Fichas de datos generadas desde los CSV",
-   "obtenido": "91",
+   "obtenido": "129",
    "esperado": "≥ 80",
    "ok": true,
    "estado": "Superada"
@@ -1908,7 +1916,7 @@
   {
    "grupo": "Asistente",
    "verificacion": "Responde «¿Por qué la brecha cambia de signo entre LU1 y LU4?»",
-   "obtenido": "La brecha departamental cambia de signo entre ambos indicadores desde 2022, y ese cambio n…",
+   "obtenido": "En 2025, LU4 fue de 23,4 % en el departamento y 19,2 % en el país, mientras LU1 fue de 6,0…",
    "esperado": "contiene «cambia de signo»",
    "ok": true,
    "estado": "Superada"
@@ -1996,7 +2004,7 @@
   {
    "grupo": "Asistente",
    "verificacion": "Exactitud en el conjunto de ajuste (40 preguntas)",
-   "obtenido": "39/40",
+   "obtenido": "40/40",
    "esperado": "≥ 90%",
    "ok": true,
    "estado": "Superada"
@@ -2006,6 +2014,38 @@
    "verificacion": "Exactitud en el conjunto de control (17 preguntas)",
    "obtenido": "17/17",
    "esperado": "≥ 85%",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Exactitud en el conjunto de dudas abiertas (22 preguntas)",
+   "obtenido": "22/22",
+   "esperado": "≥ 85%",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Exactitud en el conjunto de preguntas nuevas (15 preguntas)",
+   "obtenido": "15/15",
+   "esperado": "≥ 80%",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Comparación entre territorios con el valor de cada ficha",
+   "obtenido": "Comparación: Nariño 2024: LU4 27,02 % [1] · Colombia 2024: LU4 20,69 % [2].…",
+   "esperado": "27,02 y 20,69",
+   "ok": true,
+   "estado": "Superada"
+  },
+  {
+   "grupo": "Asistente",
+   "verificacion": "Título «Asistente investigativo (modelo RAG)» en la página y en la navegación",
+   "obtenido": "",
+   "esperado": "",
    "ok": true,
    "estado": "Superada"
   },

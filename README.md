@@ -24,7 +24,7 @@ Navegación en cuatro bloques, en el orden argumentativo del artículo:
 | | II · Estructura y explicación | Enfoques 2 y 3: disimilitud, Oaxaca-Blinder, robustez y confrontación de los tres enfoques |
 | Herramientas | Mapa territorial | Mapa de calor de los 33 departamentos (nivel, diferencia frente a Nariño o frente al total nacional), mini-mapas LU1–LU4, matriz de calor y ranking |
 | | Econometría planeativa | Elasticidades de cierre derivadas de la Tabla 7, escenarios acotados y trayectoria impulso-respuesta |
-| | Asistente investigativo | Chat bilingüe con recuperación BM25 sobre el artículo y fichas de datos, preguntas de seguimiento, LLM opcional en flujo con `st.secrets` y respaldo extractivo |
+| | Asistente investigativo (modelo RAG) | Chat bilingüe RAG: recuperación sobre el artículo, sus datos y el conocimiento de la app; generación con LLM vía `st.secrets` y respaldo extractivo |
 | Referencia | Metodología y trazabilidad | Ficha técnica, glosario, limitaciones, origen de cada dato y resultado de la auditoría |
 
 **Principios.** La app no reestima modelos ni usa datos sintéticos. Las cifras de los textos de lectura se calculan desde
@@ -35,30 +35,35 @@ artículo —vida media del ajuste y traspaso de la inversión en el simulador�
 azul (Colombia); títulos en Fraunces y texto en Inter. Tablas en estilo APA, figuras y tablas numeradas por página
 (I.1, II.1…) con su correspondencia en el artículo. Los contrastes de color cumplen WCAG AA (verificado en la auditoría).
 
-## Asistente investigativo
+## Asistente investigativo (modelo RAG)
 
-El asistente responde preguntas sobre el artículo en español o en inglés y cita cada fuente con [n]. Combina cinco piezas:
+El asistente es un modelo de **recuperación aumentada por generación (RAG)** para resolver dudas sobre la investigación en
+español o en inglés: conceptos, resultados, cifras por año, grupo o departamento, comparaciones, tendencias, metodología,
+hipótesis, limitaciones, autores y funcionamiento de la app. La página muestra su arquitectura, el corpus y la evaluación.
 
-1. **Corpus.** Los pasajes del artículo en los dos idiomas, las notas de la app y **fichas de datos** generadas desde los
-   CSV de `data/`: una por territorio y año (Tabla 4), por zona y sexo (Tabla 6), por población en la disimilitud, por
-   modelo de Oaxaca-Blinder (Tabla 7), por fila de la validación con el DANE y por departamento, más un ranking
-   departamental. Las preguntas por una cifra concreta se responden con el valor exacto.
-2. **Idioma automático.** Detecta si la pregunta está en español o en inglés y busca primero en ese idioma.
-3. **Seguimiento.** «¿Y en Colombia?» o «¿y en 2024?» se completan con la consulta anterior; si el seguimiento nombra
-   algo ajeno al artículo («¿y en Francia?»), se rechaza.
-4. **Recuperación.** BM25 con raíces Snowball por idioma, sinónimos bilingües y reordenamiento por año, territorio, grupo
-   e indicador; las preguntas ajenas al artículo se rechazan por cobertura.
-5. **Respuesta.** Con `ANTHROPIC_API_KEY`, un LLM redacta en flujo citando solo los pasajes; sin clave, la respuesta es
-   extractiva.
+1. **Corpus.** El artículo en los dos idiomas y sus referencias; **fichas de datos** generadas desde los CSV (Tabla 4 con
+   composición, cotas estrictas, población y razón L/(1 − L); brechas de la Tabla 5; evolución de cada indicador; Tablas 6 y
+   7; disimilitud; validación con el DANE; departamentos y rankings); el **conocimiento de la app** (`src/contenido.py`:
+   glosario, hipótesis, enfoques, supuestos, limitaciones, equipo con ORCID, cita y ficha técnica) y las notas de
+   funcionamiento.
+2. **Interpretación.** Idioma automático, preguntas de seguimiento («¿y en Colombia?», «¿y en 2024?»), entidades (año,
+   territorio, grupo, indicador) e intención (cifra, comparación, tendencia, brecha, sección del artículo).
+3. **Recuperación.** BM25 con raíces Snowball por idioma y sinónimos bilingües; una búsqueda por territorio cuando la pregunta
+   compara dos; reordenamiento por entidades y sección; filtro de pertinencia.
+4. **Generación.** Con `ANTHROPIC_API_KEY` en *Secrets*, un modelo de lenguaje redacta en flujo solo con los pasajes y los
+   cita con [n]; si la duda es del tema pero el artículo no la cubre, puede complementar con conocimiento general marcado
+   «Fuera del artículo». Sin clave, la respuesta es extractiva (cifras y frases textuales).
 
-Evaluación (`python scripts/evaluar_asistente.py --guardar`), en modo extractivo:
+Evaluación en modo extractivo (`python scripts/evaluar_asistente.py --guardar`):
 
-| Conjunto | Versión anterior | Versión actual |
+| Conjunto | Versión original | Versión actual |
 |---|---|---|
-| Ajuste (40 preguntas, ocho tipos) | 21 de 40 | 39 de 40 |
-| Control, redactado aparte (17 preguntas) | 10 de 17 | 17 de 17 |
+| Ajuste (40 preguntas, ocho tipos) | 21 de 40 | 40 de 40 |
+| Control, redactado aparte (17) | 10 de 17 | 17 de 17 |
+| Dudas abiertas: hipótesis, autores, comparaciones, tendencias (22) | 8 de 22 | 22 de 22 |
+| Preguntas nuevas, evaluadas a ciegas (15) | 8 de 15 | 15 de 15 (11 de 15 en la primera corrida, antes de corregir los errores que reveló) |
 
-La auditoría exige al menos 90 % en el conjunto de ajuste y 85 % en el de control.
+La auditoría exige al menos 90 %, 85 %, 85 % y 80 % en esos conjuntos.
 
 ## Auditoría
 
